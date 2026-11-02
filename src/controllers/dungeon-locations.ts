@@ -6,21 +6,21 @@ import {
   isAdventureSite
 } from "@/data/adventure-sites";
 import { getDungeonUrl, isDungeonLocation } from "@/data/dungeon-locations";
+import { dungeonFloorCell, dungeonInSpace, dungeonSpaceLabel } from "@/data/dungeon-spaces";
 import { populateAdventureMarkers } from "@/generators/adventure-site-markers";
 import { defaultAdventureSettings, isAdventureSettings } from "@/generators/adventure-sites";
+import { spaceAdventureSnapshot } from "@/generators/space-adventure-sites";
 import { clearMapIconGroups } from "@/renderers/map-icon-groups";
 import { escapeAttribute, rpgIconPreview } from "@/renderers/rpg-asset-renderer";
-import { getUiLanguage, t } from "@/services/ui-language";
-import { generatedText as gt } from "@/utils/generation-text";
-import { WorldSpaces } from "@/services/world-spaces/state";
-import { dungeonInSpace, dungeonSpaceLabel, dungeonFloorCell } from "@/data/dungeon-spaces";
-import { spaceAdventureSnapshot } from "@/generators/space-adventure-sites";
 import { EditorDrafts } from "@/services/editor-drafts";
-import type { WorldSpacesData } from "@/types/world-spaces";
+import { getUiLanguage, t } from "@/services/ui-language";
+import { WorldSpaces } from "@/services/world-spaces/state";
 import type { AdventureSettings } from "@/types/adventure-site";
+import type { WorldSpacesData } from "@/types/world-spaces";
+import { generatedText as gt } from "@/utils/generation-text";
 import { initDungeonInterior, openDungeonInteriorMap } from "./dungeon-interior";
 
-const text = (en: string, ko: string) => (getUiLanguage() === "ko" ? ko : en);
+const text = (en: string, ko: string) => (getUiLanguage() === "ko" ? ko : t(en));
 let dialog: HTMLDialogElement;
 let settings: AdventureSettings;
 let status = "";

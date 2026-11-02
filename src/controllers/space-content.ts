@@ -1,10 +1,10 @@
+import { NPC_CLASSES } from "@/data/npc-progression";
 import { EditorDrafts } from "@/services/editor-drafts";
 import { getUiLanguage, t } from "@/services/ui-language";
-import { NPC_CLASSES } from "@/data/npc-progression";
 import { WorldSpaces } from "@/services/world-spaces/state";
 import type { SpaceItem, SpaceNpc } from "@/types/world-spaces";
 
-const text = (ko: string, en: string) => (getUiLanguage() === "ko" ? ko : en);
+const text = (ko: string, en: string) => (getUiLanguage() === "ko" ? ko : t(en));
 const esc = (value: string) =>
   value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 let dialog: HTMLDialogElement,
@@ -77,14 +77,13 @@ function render(): void {
     <div class="fpb-space-content-filters"><label>${text("도시", "City")}<select data-city><option value="">${text("전체 도시", "All cities")}</option>${cities.map(city => `<option value="${esc(city.id)}" ${city.id === cityFilter ? "selected" : ""}>${esc(city.name)} · ${city.depth}m</option>`).join("")}</select></label><label>${text("검색", "Search")}<input data-search type="search" value="${esc(query)}"></label></div>
     <div class="fpb-space-content-layout"><section data-list aria-label="${text("기록 목록", "Record list")}">${list.map(record => `<button type="button" data-record="${esc(record.id)}" aria-pressed="${record.id === selected}"><strong>${esc(record.name)}</strong><small>${esc("role" in record ? `${record.role} · ${record.people}` : `${record.category} · ${rarityLabel(record.rarity)}`)}</small><small>${esc(home(record.siteId)?.name || "")} · ${home(record.siteId)?.depth || 0}m</small></button>`).join("") || `<p>${emptyMessage}</p>`}</section><section data-detail></section></div>`;
   dialog.querySelector<HTMLButtonElement>("[data-close]")!.onclick = () => dialog.close();
-  dialog.querySelectorAll<HTMLButtonElement>("[data-kind]").forEach(
-    button =>
-      (button.onclick = () => {
-        kind = button.dataset.kind as typeof kind;
-        selected = "";
-        render();
-      })
-  );
+  dialog.querySelectorAll<HTMLButtonElement>("[data-kind]").forEach(button => {
+    button.onclick = () => {
+      kind = button.dataset.kind as typeof kind;
+      selected = "";
+      render();
+    };
+  });
   dialog.querySelector<HTMLSelectElement>("[data-city]")!.onchange = event => {
     cityFilter = (event.target as HTMLSelectElement).value;
     render();
@@ -98,13 +97,12 @@ function render(): void {
     next.focus();
     next.setSelectionRange(cursor, cursor);
   };
-  dialog.querySelectorAll<HTMLButtonElement>("[data-record]").forEach(
-    button =>
-      (button.onclick = () => {
-        selected = button.dataset.record!;
-        render();
-      })
-  );
+  dialog.querySelectorAll<HTMLButtonElement>("[data-record]").forEach(button => {
+    button.onclick = () => {
+      selected = button.dataset.record!;
+      render();
+    };
+  });
   const record = list.find(record => record.id === selected),
     detail = dialog.querySelector<HTMLElement>("[data-detail]")!;
   if (!record) return;

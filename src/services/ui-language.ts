@@ -1,9 +1,10 @@
 import { UI_TRANSLATIONS } from "@/data/ui-translations";
-import { setGenerationLanguage } from "./generation-language";
+import { JAPANESE_TRANSLATIONS, japaneseText } from "@/data/ui-translations-ja";
 import { generatedText } from "@/utils/generation-text";
 import { BUILD_INFO } from "./build-info";
+import { setGenerationLanguage } from "./generation-language";
 
-export type UiLanguage = "ko" | "en";
+export type UiLanguage = "ko" | "en" | "ja";
 const STORAGE_KEY = "fpb-ui-language";
 const bySource = new Map<string, readonly [string, string]>();
 const byLowercaseSource = new Map<string, readonly [string, string]>();
@@ -12,6 +13,10 @@ for (const pair of UI_TRANSLATIONS) {
     if (!bySource.has(source)) bySource.set(source, pair);
     if (!byLowercaseSource.has(source.toLowerCase())) byLowercaseSource.set(source.toLowerCase(), pair);
   }
+}
+for (const [en, ja] of Object.entries(JAPANESE_TRANSLATIONS)) {
+  const pair = bySource.get(en) || ([en, en] as const);
+  if (!bySource.has(ja)) bySource.set(ja, pair);
 }
 const lookup = (source: string) => bySource.get(source) || byLowercaseSource.get(source.toLowerCase());
 
@@ -32,10 +37,11 @@ export function translateText(
   const punctuation = normalized.match(/^(.*?)([:：])$/);
   const key = punctuation?.[1] || normalized;
   const pair = lookup(key);
-  let result = pair ? pair[locale === "ko" ? 1 : 0] : source.trim();
-  if (pair && punctuation) result += punctuation[2];
+  let result = locale === "ja" ? japaneseText(pair?.[0] ?? key) : pair ? pair[locale === "ko" ? 1 : 0] : source.trim();
+  if (punctuation && (pair || (locale === "ja" && result !== key))) result += punctuation[2];
+  else if (!pair && locale === "ja" && result === key) result = source.trim();
 
-  if (!pair && locale === "ko") {
+  if (!pair && (locale === "ko" || locale === "ja")) {
     const layerTip = normalized.match(
       /^(.+?): (click to toggle, drag to raise or lower the layer\. Ctrl \+ click to edit layer style)$/i
     );
@@ -44,11 +50,17 @@ export function translateText(
     const populationTip = normalized.match(/^(.+) (capital|city|town|village)\. Population: (.+)\. Click to edit$/);
     const shortcutTip = normalized.match(/^(.+)\. Shortcut: (.+)$/);
     if (layerTip) result = `${translateText(layerTip[1], locale)}: ${translateText(layerTip[2], locale)}`;
-    else if (openTip && lookup(openTip[1])) result = `${translateText(openTip[1], locale)} 열기`;
+    else if (openTip && lookup(openTip[1]))
+      result =
+        locale === "ja" ? `${translateText(openTip[1], locale)}を開く` : `${translateText(openTip[1], locale)} 열기`;
     else if (populationTip)
-      result = `${populationTip[1]} · ${translateText(populationTip[2], locale)} · 인구: ${populationTip[3]}. 클릭하여 편집`;
+      result =
+        locale === "ja"
+          ? `${populationTip[1]} · ${translateText(populationTip[2], locale)} · 人口: ${populationTip[3]}。クリックして編集`
+          : `${populationTip[1]} · ${translateText(populationTip[2], locale)} · 인구: ${populationTip[3]}. 클릭하여 편집`;
     else if (editTip) result = `${editTip[1]}. ${translateText(editTip[2], locale)}`;
-    else if (shortcutTip) result = `${translateText(shortcutTip[1], locale)}. 단축키: ${shortcutTip[2]}`;
+    else if (shortcutTip)
+      result = `${translateText(shortcutTip[1], locale)}. ${locale === "ja" ? "ショートカット" : "단축키"}: ${shortcutTip[2]}`;
   }
   result = result.replace(/\{(\w+)\}/g, (token, key: string) => String(values[key] ?? token));
   return source.replace(source.trim(), result);
@@ -124,7 +136,7 @@ function translateUi(roots: Iterable<Node> = [document.body]): void {
 }
 
 export function setUiLanguage(next: UiLanguage): void {
-  if (next !== "ko" && next !== "en") return;
+  if (next !== "ko" && next !== "en" && next !== "ja") return;
   language = next;
   setGenerationLanguage(next);
   try {
@@ -169,5 +181,5 @@ export function initUiLanguage(): void {
   } catch {
     /* Korean is the default. */
   }
-  setUiLanguage(saved === "en" ? "en" : "ko");
+  setUiLanguage(saved === "ja" ? "ja" : saved === "en" ? "en" : "ko");
 }

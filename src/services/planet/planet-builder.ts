@@ -131,7 +131,7 @@ function createShell(): void {
       <button id="fpb-recovery-button" type="button" title="로컬 복구 기록" aria-label="로컬 복구 기록"><span class="icon-history" aria-hidden="true"></span></button>
       <button id="fpb-cloud-button" type="button" title="개인 클라우드"><span class="icon-cloud"></span>클라우드</button>
     </div>
-    <label class="fpb-language-control"><span class="icon-globe" aria-hidden="true"></span><select id="fpb-language" data-fpb-language data-fpb-preference aria-label="언어 / Language" title="언어 / Language"><option value="ko">한국어</option><option value="en">English</option></select></label>`;
+    <label class="fpb-language-control"><span class="icon-globe" aria-hidden="true"></span><select id="fpb-language" data-fpb-language data-fpb-preference aria-label="언어 / Language" title="언어 / Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></label>`;
 
   const panel = document.createElement("aside");
   panel.id = "fpb-settings-panel";
@@ -163,7 +163,7 @@ function createShell(): void {
   const cloudDialog = document.createElement("dialog");
   cloudDialog.id = "fpb-cloud-dialog";
   cloudDialog.innerHTML = /* html */ `
-    <div class="fpb-dialog-header"><div><small>개인 클라우드</small><h2>내 행성 프로젝트</h2></div><select class="fpb-dialog-language" data-fpb-language data-fpb-preference aria-label="언어 / Language"><option value="ko">한국어</option><option value="en">English</option></select><button id="fpb-cloud-close" class="fpb-icon-button icon-cancel" type="button" title="닫기" aria-label="닫기"></button></div>
+    <div class="fpb-dialog-header"><div><small>개인 클라우드</small><h2>내 행성 프로젝트</h2></div><select class="fpb-dialog-language" data-fpb-language data-fpb-preference aria-label="언어 / Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select><button id="fpb-cloud-close" class="fpb-icon-button icon-cancel" type="button" title="닫기" aria-label="닫기"></button></div>
     <div id="fpb-cloud-content"></div>`;
 
   const fileInput = document.createElement("input");

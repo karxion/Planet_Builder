@@ -1,5 +1,5 @@
 import type { ZoomBehavior } from "d3";
-import { getUiLanguage } from "@/services/ui-language";
+import { getUiLanguage, t } from "@/services/ui-language";
 import { getMapViewport } from "@/utils/mapViewport";
 
 declare global {
@@ -33,9 +33,9 @@ export function initMapNavigation(): void {
     navigation.append(button);
   }
   const labels = () => {
-    navigation.setAttribute("aria-label", getUiLanguage() === "ko" ? "지도 확대·축소" : "Map navigation");
+    navigation.setAttribute("aria-label", t("Map navigation"));
     definitions.forEach((definition, index) => {
-      const label = getUiLanguage() === "ko" ? definition.ko : definition.en;
+      const label = getUiLanguage() === "ko" ? definition.ko : t(definition.en);
       navigation.children[index].setAttribute("aria-label", label);
       navigation.children[index].setAttribute("title", label);
     });

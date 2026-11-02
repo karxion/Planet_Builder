@@ -6,7 +6,7 @@ import { clearMapIconGroups } from "@/renderers/map-icon-groups";
 import { applyMapLabelHalos } from "@/renderers/map-label-halo";
 import { restoreResourceIconSpacing } from "@/renderers/resource-icon-spacing";
 import { localizedMapNote } from "@/services/marker-notes";
-import { getUiLanguage } from "@/services/ui-language";
+import { getUiLanguage, t } from "@/services/ui-language";
 import type { AnchoredObjectGroup } from "@/utils/anchoredMapObjects";
 import { openDungeonInteriorMap } from "./dungeon-interior";
 
@@ -16,7 +16,7 @@ declare global {
 
 let observer: MutationObserver;
 let timer = 0;
-const text = (ko: string, en: string) => (getUiLanguage() === "ko" ? ko : en);
+const text = (ko: string, en: string) => (getUiLanguage() === "ko" ? ko : t(en));
 const markerName = (marker: Marker): string => {
   const note = typeof notes === "undefined" ? undefined : notes.find(note => note.id === `marker${marker.i}`);
   return note ? localizedMapNote(note).name : marker.type || text("오브젝트", "Object");

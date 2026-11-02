@@ -1,21 +1,21 @@
+import { depthBand, seabedReliefDetails, seabedReliefName } from "@/data/seabed-relief";
 import { paintUnderground, siteInActiveLevel, undergroundIndex, undergroundLevel } from "@/data/underground";
 import { SEABED_TERRAINS, seabedIndex } from "@/data/underwater";
+import { type SubsurfaceAssetId, subsurfaceAssetName } from "@/renderers/subsurface-assets";
 import { drawWorldSpaces } from "@/renderers/world-spaces";
 import { EditorDrafts } from "@/services/editor-drafts";
-import { getUiLanguage } from "@/services/ui-language";
+import { getUiLanguage, t } from "@/services/ui-language";
+import { spaceLocation } from "@/services/world-spaces/location";
 import { WorldSpaces } from "@/services/world-spaces/state";
 import type { UndergroundCell } from "@/types/underground";
 import { SITE_KINDS, SPACE_IDS, type SpaceSiteKind, TERRAIN_KINDS, type WorldSpace } from "@/types/world-spaces";
+import { openDungeonInteriorMap } from "./dungeon-interior";
+import { openSpaceContent } from "./space-content";
+import { initSpaceLayerControls } from "./space-layers";
 import { mountUndergroundTools } from "./underground-tools";
 import { mountSeaDiplomacy, mountUnderwaterTools } from "./underwater-tools";
-import { openSpaceContent } from "./space-content";
-import { subsurfaceAssetName, type SubsurfaceAssetId } from "@/renderers/subsurface-assets";
-import { spaceLocation } from "@/services/world-spaces/location";
-import { initSpaceLayerControls } from "./space-layers";
-import { depthBand, seabedReliefDetails, seabedReliefName } from "@/data/seabed-relief";
-import { openDungeonInteriorMap } from "./dungeon-interior";
 
-const text = (ko: string, en: string) => (getUiLanguage() === "ko" ? ko : en);
+const text = (ko: string, en: string) => (getUiLanguage() === "ko" ? ko : t(en));
 const esc = (value: string) =>
   value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const key = (type: string, id: string) => `space-${type}:${id}`;

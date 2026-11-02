@@ -1,6 +1,8 @@
-type Language = "ko" | "en";
+type Language = "ko" | "en" | "ja";
+
 import { getGenerationLanguage } from "@/services/generation-language";
 import { generatedText } from "@/utils/generation-text";
+import { japaneseText } from "./ui-translations-ja";
 
 // Generated names use this vocabulary; unknown proper names and user prose stay untouched.
 const terms = new Map<string, string>(
@@ -636,6 +638,7 @@ const phrases = new Map<string, string>([
 ]);
 
 export function translateMarkerText(source: string, language: Language): string {
+  if (language === "ja") return japaneseText(source);
   if (language === "en")
     return source === "이 지역에서 인물을 만났습니다." ? "You encounter someone in this area." : source;
   const text = source.trim();
@@ -649,6 +652,7 @@ export function translateMarkerText(source: string, language: Language): string 
 }
 
 export function translateMarkerName(source: string, language: Language): string {
+  if (language === "ja") return japaneseText(source);
   if (language === "en") return source === "인물 조우" ? "Local Encounter" : source;
   return markerTerms(source.replace(/^The /, "").replace(/^Hot Springs of (.+)$/, "$1 Hot Springs"));
 }

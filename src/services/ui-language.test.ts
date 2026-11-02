@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { NPC_STAT_BLOCKS } from "@/data/npc-stat-blocks";
 import { UI_TRANSLATIONS } from "@/data/ui-translations";
+import { JAPANESE_TRANSLATIONS, japaneseText } from "@/data/ui-translations-ja";
 import { translateText } from "@/services/ui-language";
 
 describe("UI language catalog", () => {
@@ -73,4 +74,36 @@ describe("UI language catalog", () => {
       seen.set(en, ko);
     }
   });
+});
+
+describe("Japanese interface", () => {
+  it("resolves Korean, English and Japanese labels through the same catalog", () => {
+    expect(translateText("행성 설정", "ja")).toBe("惑星設定");
+    expect(translateText("Surface map", "ja")).toBe("地上地図");
+    expect(translateText("地上地図", "en")).toBe("Surface map");
+    expect(translateText("\n 이름:  ", "ja")).toBe("\n 名前:  ");
+    expect(translateText("{count}명", "ja", { count: 12 })).toBe("12人");
+    expect(translateText("Delete NPC {name}?", "ja", { name: "사용자 이름" })).toBe(
+      "NPC「사용자 이름」を削除しますか？"
+    );
+    expect(translateText("Arin the Cartographer", "ja")).toBe("Arin the Cartographer");
+  });
+  it("translates composed hints while retaining proper names and numeric values", () => {
+    expect(translateText("リオン city. Population: 1234. Click to edit", "ja")).toBe(
+      "リオン · 都市 · 人口: 1234。クリックして編集"
+    );
+    expect(translateText("Click to open Biomes Editor", "ja")).toBe("バイオーム編集を開く");
+  });
+});
+
+it("preserves all interpolation tokens in the Japanese catalog", () => {
+  for (const [source, translation] of Object.entries(JAPANESE_TRANSLATIONS)) {
+    expect(translation.match(/\{\w+\}/g)?.sort() ?? [], source).toEqual(source.match(/\{\w+\}/g)?.sort() ?? []);
+  }
+});
+
+it("covers every registered interface message in Japanese", () => {
+  for (const [en] of UI_TRANSLATIONS) {
+    if (en !== "OK") expect(japaneseText(en), en).not.toBe(en);
+  }
 });

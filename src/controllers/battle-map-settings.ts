@@ -5,10 +5,10 @@ import {
   isBattleMapSettings,
   scenePngSize
 } from "@/data/battle-map";
-import { getUiLanguage } from "@/services/ui-language";
+import { getUiLanguage, t } from "@/services/ui-language";
 import type { BattleMapPreset, BattleMapRatio, BattleMapSettings } from "@/types/battle-map";
 
-const text = (ko: string, en: string) => (getUiLanguage() === "ko" ? ko : en);
+const text = (ko: string, en: string) => (getUiLanguage() === "ko" ? ko : t(en));
 
 /** Only Apply commits values. Invalid drafts never replace a working map. */
 export function battleMapControls(

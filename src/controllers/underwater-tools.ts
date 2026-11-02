@@ -1,17 +1,17 @@
+import { seabedReliefId } from "@/data/seabed-relief";
+import { spaceLayers } from "@/data/space-layers";
 import { SEA_RELATIONS, SEABED_DETAILS_EN, SEABED_GEOLOGY_VERSION, SEABED_TERRAINS } from "@/data/underwater";
 import { generateUnderwater, type SeaSurface } from "@/generators/underwater";
-import { scenePng, inlineSceneImages } from "@/renderers/scene-assets";
-import { seabedReliefId } from "@/data/seabed-relief";
+import { inlineSceneImages, scenePng } from "@/renderers/scene-assets";
 import { seabedGlyphPreview } from "@/renderers/seabed-glyphs";
 import { EditorDrafts } from "@/services/editor-drafts";
-import { getUiLanguage } from "@/services/ui-language";
+import { getUiLanguage, t } from "@/services/ui-language";
 import { WorldSpaces } from "@/services/world-spaces/state";
 import type { SeaRelationStatus, UnderwaterMap } from "@/types/underwater";
-import { sampleSurfaceGrid } from "./surface-snapshot";
-import { spaceLayers } from "@/data/space-layers";
 import { prepareSpaceDungeons } from "./space-dungeons";
+import { sampleSurfaceGrid } from "./surface-snapshot";
 
-const text = (ko: string, en: string) => (getUiLanguage() === "ko" ? ko : en);
+const text = (ko: string, en: string) => (getUiLanguage() === "ko" ? ko : t(en));
 const node = <K extends keyof HTMLElementTagNameMap>(tag: K, value = "") => {
   const n = document.createElement(tag);
   n.textContent = value;
@@ -104,8 +104,10 @@ export function mountUnderwaterTools(host: HTMLElement, context: SeaContext): vo
       WorldSpaces.update(d => {
         d.underwater!.view = view.value as UnderwaterMap["view"];
         d.layers ||= {};
-        const prefs = (d.layers.underwater ||= {});
-        Object.assign((prefs.visible ||= {}), {
+        d.layers.underwater ||= {};
+        const prefs = d.layers.underwater;
+        prefs.visible ||= {};
+        Object.assign(prefs.visible, {
           toggleStates: view.value !== "terrain",
           toggleBiomes: view.value !== "political",
           toggleHeight: view.value !== "political"

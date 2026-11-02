@@ -18,6 +18,7 @@ import { applyItemReference, chooseItemReference, designOption } from "@/generat
 import { inferCountryArchetype, npcCombatProfile, npcCommonerProfile, npcTier } from "@/generators/npc-progression";
 import { rebalanceCampaignNpcs } from "@/generators/npc-rebalance";
 import { synchronizeHeritage } from "@/generators/realm-heritage";
+import { geographyFromTerrain } from "@/generators/unique-item-bonuses";
 import { drawAdministration } from "@/renderers/administration-renderer";
 import { drawReligionHeadquarters } from "@/renderers/religion-headquarters";
 import { EditorDrafts } from "@/services/editor-drafts";
@@ -33,14 +34,13 @@ import type {
   NpcTemplateId,
   WorldNpc
 } from "@/types/campaign-world";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
 import { createHeadquartersDetails } from "./headquarters-details";
 import { mountNpcPortrait } from "./npc-portrait";
 import { createHeritagePanel, type HeritageView } from "./realm-heritage";
 import { createRulesReferences } from "./rules-references";
-import { mountWorldDetail, mountWorldWorkspace, showWorldRecord } from "./world-workspace";
-import { geographyFromTerrain } from "@/generators/unique-item-bonuses";
-import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
 import { openSpaceContent } from "./space-content";
+import { mountWorldDetail, mountWorldWorkspace, showWorldRecord } from "./world-workspace";
 
 let campaign: CampaignWorld | undefined;
 let selectedNpc = "";
@@ -287,7 +287,7 @@ function init(): void {
   button.addEventListener("click", open);
   const dialog = document.createElement("dialog");
   dialog.id = "fpb-world-dialog";
-  dialog.innerHTML = `<header class="fpb-world-header"><span class="fpb-world-crest icon-shield-alt" aria-hidden="true"></span><div><h2>세계와 NPC</h2><span id="fpb-world-summary"></span></div><select class="fpb-dialog-language" data-fpb-language data-fpb-preference aria-label="언어 / Language"><option value="ko">한국어</option><option value="en">English</option></select><button id="fpb-world-close" type="button" title="닫기" aria-label="닫기" class="fpb-icon-button icon-cancel"></button></header>
+  dialog.innerHTML = `<header class="fpb-world-header"><span class="fpb-world-crest icon-shield-alt" aria-hidden="true"></span><div><h2>세계와 NPC</h2><span id="fpb-world-summary"></span></div><select class="fpb-dialog-language" data-fpb-language data-fpb-preference aria-label="언어 / Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select><button id="fpb-world-close" type="button" title="닫기" aria-label="닫기" class="fpb-icon-button icon-cancel"></button></header>
     <div class="fpb-world-layout"><aside class="fpb-world-filters">${levels.map(level => `<label>${labels[level]}<select id="fpb-filter-${level}"><option value="">전체</option></select></label>`).join("")}
     <label>지도 구획<select id="fpb-admin-level">${levels.map(level => `<option value="${level}">${labels[level]}</option>`).join("")}</select></label>
     <label>국가 성향<select id="fpb-country-archetype" disabled>${Object.entries(COUNTRY_ARCHETYPES)

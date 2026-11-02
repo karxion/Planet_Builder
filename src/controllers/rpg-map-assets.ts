@@ -8,7 +8,7 @@ import {
   SETTLEMENT_ASSETS
 } from "@/data/rpg-map-assets";
 import { installRpgAssetDefinitions, rpgIconPreview } from "@/renderers/rpg-asset-renderer";
-import { getUiLanguage } from "@/services/ui-language";
+import { getUiLanguage, t } from "@/services/ui-language";
 import { migrateResourceTokenLayout } from "@/utils/resourceTokenLayout";
 
 declare global {
@@ -28,7 +28,7 @@ const sizes: Record<string, number> = { capital: 10, city: 8, town: 6.5, village
 let category: RpgAssetCategory = "settlements";
 let selected = "#rpg-capital";
 let callback: ((icon: string) => void) | undefined;
-const text = (en: string, ko: string) => (getUiLanguage() === "ko" ? ko : en);
+const text = (en: string, ko: string) => (getUiLanguage() === "ko" ? ko : t(en));
 const changed = () => window.dispatchEvent(new Event("project:changed"));
 
 function applyMapAssets(): void {
@@ -116,7 +116,7 @@ function renderLibrary(): void {
   const dialog = document.getElementById("fpb-assets-dialog")!;
   dialog.innerHTML = `<header class="fpb-assets-header"><span class="icon-brush" aria-hidden="true"></span>
     <h2>${text("Map Assets", "지도 에셋")}</h2><span class="fpb-asset-count">${RPG_MAP_ASSETS.length}</span>
-    <select data-fpb-language data-fpb-preference aria-label="언어 / Language"><option value="ko">한국어</option><option value="en">English</option></select>
+    <select data-fpb-language data-fpb-preference aria-label="언어 / Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select>
     <button type="button" class="fpb-icon-button icon-cancel" data-close title="${text("Close", "닫기")}" aria-label="${text("Close", "닫기")}"></button></header>
     <nav class="fpb-asset-tabs" role="tablist">${categories
       .map(

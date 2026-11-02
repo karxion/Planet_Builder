@@ -3,7 +3,7 @@ import { hollowPolarEntrances } from "@/generators/hollow-world";
 import { generateUnderground, type UndergroundEntrance } from "@/generators/underground";
 import { scenePng } from "@/renderers/scene-assets";
 import { EditorDrafts } from "@/services/editor-drafts";
-import { getUiLanguage } from "@/services/ui-language";
+import { getUiLanguage, t } from "@/services/ui-language";
 import { WorldSpaces } from "@/services/world-spaces/state";
 import {
   type HollowEntranceStyle,
@@ -13,10 +13,10 @@ import {
   type UndergroundLevelId,
   type UndergroundMode
 } from "@/types/underground";
-import { sampleSurfaceGrid } from "./surface-snapshot";
 import { prepareSpaceDungeons } from "./space-dungeons";
+import { sampleSurfaceGrid } from "./surface-snapshot";
 
-const text = (ko: string, en: string) => (getUiLanguage() === "ko" ? ko : en);
+const text = (ko: string, en: string) => (getUiLanguage() === "ko" ? ko : t(en));
 const node = <K extends keyof HTMLElementTagNameMap>(tag: K, value = "") => {
   const element = document.createElement(tag);
   element.textContent = value;

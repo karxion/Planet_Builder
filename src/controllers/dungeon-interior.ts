@@ -12,7 +12,7 @@ import { generateDungeonInterior } from "@/generators/dungeon-interior";
 import { renderDungeonMap, renderDungeonRoom, roomName as renderRoomName } from "@/renderers/dungeon-interior";
 import { escapeAttribute as esc, rpgIconPreview } from "@/renderers/rpg-asset-renderer";
 import { inlineSceneImages, scenePng } from "@/renderers/scene-assets";
-import { getUiLanguage } from "@/services/ui-language";
+import { getUiLanguage, t } from "@/services/ui-language";
 import type { DungeonDifficulty, DungeonInterior, DungeonRoom } from "@/types/dungeon-interior";
 import { generatedText as gt } from "@/utils/generation-text";
 import { battleMapControls } from "./battle-map-settings";
@@ -21,7 +21,7 @@ import { openDungeonV2 } from "./dungeon-v2";
 declare global {
   var openDungeonInterior: (markerId: number) => boolean;
 }
-const text = (ko: string, en: string) => (getUiLanguage() === "ko" ? ko : en);
+const text = (ko: string, en: string) => (getUiLanguage() === "ko" ? ko : t(en));
 let dialog: HTMLDialogElement;
 let activeId: number | undefined;
 let selectedRoom = 0;
@@ -30,7 +30,7 @@ let tactical = false;
 let zoom = 1;
 let status = "";
 const activeMarker = () => window.pack?.markers?.find(marker => marker.i === activeId);
-const roomName = (dungeon: DungeonInterior, room: DungeonRoom, language: "ko" | "en") =>
+const roomName = (dungeon: DungeonInterior, room: DungeonRoom, language: "ko" | "en" | "ja") =>
   renderRoomName(dungeon, room, language, gm);
 
 function render(): void {
@@ -70,7 +70,7 @@ function render(): void {
     )
       .map(
         ([id, label]) =>
-          `<option value="${id}" ${dungeon?.difficulty === id ? "selected" : ""}>${esc(label[getUiLanguage()])}</option>`
+          `<option value="${id}" ${dungeon?.difficulty === id ? "selected" : ""}>${esc(label[getUiLanguage() === "ko" ? "ko" : "en"])}</option>`
       )
       .join("")}</select></label>${
       !site

@@ -1,5 +1,6 @@
 import { battleBox } from "@/data/battle-map";
 import { DUNGEON_DEVICE_BY_ID } from "@/data/dungeon-devices";
+import { japaneseText } from "@/data/ui-translations-ja";
 import type { DungeonAssetId, DungeonFloor, DungeonV2 } from "@/types/dungeon-v2";
 import { dungeonRoomCenter } from "@/utils/dungeon-grid";
 import { dungeonAsset, dungeonAssetDefs } from "./dungeon-assets";
@@ -78,7 +79,7 @@ export function renderDungeonV2(
     tactical?: boolean;
     overview?: boolean;
     grid?: boolean;
-    language?: "ko" | "en";
+    language?: "ko" | "en" | "ja";
   }
 ): string {
   const unit = 24,
@@ -142,9 +143,11 @@ export function renderDungeonV2(
         : e.opened || e.looted;
       const monster = e.feature?.kind === "monster";
       const detail = options.gm
-        ? DUNGEON_DEVICE_BY_ID.get(e.device?.templateId || "lever")?.name[options.language || "ko"] || e.assetId
+        ? DUNGEON_DEVICE_BY_ID.get(e.device?.templateId || "lever")?.name[
+            options.language === "ko" || !options.language ? "ko" : "en"
+          ] || e.assetId
         : e.assetId;
-      return `<g ${options.gm ? `data-dv2-entity="${esc(e.id)}" role="button" tabindex="0" aria-label="${esc(detail)}"` : ""} ${opened ? 'opacity="0.4"' : ""}>${options.gm ? `<rect data-entity-hit="" x="${e.x * unit}" y="${e.y * unit}" width="${e.width * unit}" height="${e.height * unit}" fill="transparent" pointer-events="all"/>` : ""}${monster ? `<circle cx="${(e.x + 0.5) * unit}" cy="${(e.y + 0.5) * unit}" r="9" fill="#a74141" stroke="#ecd7a2"/><text x="${(e.x + 0.5) * unit}" y="${(e.y + 0.5) * unit + 4}" text-anchor="middle" font-size="11" fill="white">${options.gm && e.feature?.kind === "monster" && e.feature.boss ? "♛" : "M"}</text>` : image(e)}${options.gm && e.device ? `<text x="${e.x * unit}" y="${e.y * unit + 9}" font-size="8" fill="#111" stroke="white" stroke-width="2" paint-order="stroke">${esc(e.device.state)}</text>` : ""}</g>`;
+      return `<g ${options.gm ? `data-dv2-entity="${esc(e.id)}" role="button" tabindex="0" aria-label="${esc(options.language === "ja" ? japaneseText(detail) : detail)}"` : ""} ${opened ? 'opacity="0.4"' : ""}>${options.gm ? `<rect data-entity-hit="" x="${e.x * unit}" y="${e.y * unit}" width="${e.width * unit}" height="${e.height * unit}" fill="transparent" pointer-events="all"/>` : ""}${monster ? `<circle cx="${(e.x + 0.5) * unit}" cy="${(e.y + 0.5) * unit}" r="9" fill="#a74141" stroke="#ecd7a2"/><text x="${(e.x + 0.5) * unit}" y="${(e.y + 0.5) * unit + 4}" text-anchor="middle" font-size="11" fill="white">${options.gm && e.feature?.kind === "monster" && e.feature.boss ? "♛" : "M"}</text>` : image(e)}${options.gm && e.device ? `<text x="${e.x * unit}" y="${e.y * unit + 9}" font-size="8" fill="#111" stroke="white" stroke-width="2" paint-order="stroke">${esc(options.language === "ja" ? japaneseText(e.device.state) : e.device.state)}</text>` : ""}</g>`;
     })
     .join("");
   const effects = entities

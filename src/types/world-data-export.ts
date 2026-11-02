@@ -3,7 +3,7 @@ import type { WorldMagicItem } from "./world-item";
 
 export type DataExportScope = "filtered" | "selected" | "all";
 export interface DataExportOptions {
-  language: "ko" | "en";
+  language: "ko" | "en" | "ja";
   includePrivate: boolean;
   includeImages: boolean;
 }

@@ -1,8 +1,5 @@
-import { battleBox } from "@/data/battle-map";
-import { generatedText as gt } from "@/utils/generation-text";
-import type { BattleMapSettings } from "@/types/battle-map";
-import { sceneAsset, sceneAssetDefs } from "./scene-assets";
 import { ADVENTURE_MONSTER_BY_ID, adventureMonsterUrl } from "@/data/adventure-sites";
+import { battleBox } from "@/data/battle-map";
 import {
   BOSS_SIGNATURES,
   BOSS_TACTICS,
@@ -11,13 +8,18 @@ import {
   type DungeonText
 } from "@/data/dungeon-content";
 import { MAGIC_ITEM_BY_ID, MAGIC_ITEM_SOURCES } from "@/data/magic-item-references";
+import { japaneseText } from "@/data/ui-translations-ja";
+import type { BattleMapSettings } from "@/types/battle-map";
 import type { DungeonFeature, DungeonInterior, DungeonRoom } from "@/types/dungeon-interior";
 import { dungeonRoomCenter, hiddenDungeonTiles } from "@/utils/dungeon-grid";
+import { generatedText as gt } from "@/utils/generation-text";
 import { escapeAttribute as esc } from "./rpg-asset-renderer";
+import { sceneAsset, sceneAssetDefs } from "./scene-assets";
 
-export type DungeonLanguage = "ko" | "en";
-const text = (language: DungeonLanguage, ko: string, en: string) => (language === "ko" ? ko : en);
-const local = (language: DungeonLanguage, value: DungeonText) => esc(value[language]);
+export type DungeonLanguage = "ko" | "en" | "ja";
+const text = (language: DungeonLanguage, ko: string, en: string) =>
+  language === "ja" ? japaneseText(en) : language === "ko" ? ko : en;
+const local = (language: DungeonLanguage, value: DungeonText) => esc(text(language, value.ko, value.en));
 export const roomName = (dungeon: DungeonInterior, room: DungeonRoom, language: DungeonLanguage, gm = true): string =>
   `${room.id + 1}. ${room.id === dungeon.entranceRoomId ? text(language, "입구", "Entrance") : gm && room.id === dungeon.bossRoomId ? text(language, "보스 방", "Boss chamber") : gm && room.secret ? text(language, "비밀방", "Secret room") : text(language, "방", "Room")}`;
 

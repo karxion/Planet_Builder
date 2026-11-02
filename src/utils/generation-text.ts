@@ -1,6 +1,7 @@
 import { GENERATED_TRANSLATIONS } from "@/data/generated-translations";
 import { UI_TRANSLATIONS } from "@/data/ui-translations";
-import { getGenerationLanguage, type GenerationLanguage } from "@/services/generation-language";
+import { japaneseText } from "@/data/ui-translations-ja";
+import { type GenerationLanguage, getGenerationLanguage } from "@/services/generation-language";
 
 const translations = new Map<string, readonly [string, string]>();
 for (const pair of GENERATED_TRANSLATIONS) {
@@ -14,7 +15,7 @@ for (const [en, ko] of UI_TRANSLATIONS) {
 
 export function generatedText(source: string, language: GenerationLanguage = getGenerationLanguage()): string {
   const pair = translations.get(source);
-  return pair ? pair[language === "ko" ? 0 : 1] : source;
+  return language === "ja" ? japaneseText(pair?.[1] ?? source) : pair ? pair[language === "ko" ? 0 : 1] : source;
 }
 
 export function generatedTemplate(
@@ -23,7 +24,8 @@ export function generatedTemplate(
   values: Record<string, string | number> = {},
   language: GenerationLanguage = getGenerationLanguage()
 ): string {
-  return (language === "ko" ? ko : en).replace(/\{(\w+)\}/g, (token, key: string) =>
-    values[key] === undefined ? token : String(values[key])
+  return (language === "ja" ? japaneseText(en) : language === "ko" ? ko : en).replace(
+    /\{(\w+)\}/g,
+    (token, key: string) => (values[key] === undefined ? token : String(values[key]))
   );
 }

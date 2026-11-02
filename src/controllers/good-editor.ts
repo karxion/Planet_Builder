@@ -14,7 +14,7 @@ function open(editedGood?: Good, onUpdate?: () => void) {
   const currentIcon = editedGood ? getRpgResourceIcon(editedGood.icon).replace(/^#/, "") : "rpg-crate";
   const iconName = (id: string) => {
     const asset = RPG_MAP_ASSETS.find(asset => asset.id === id);
-    return asset ? asset[getUiLanguage()] : id;
+    return asset ? asset[getUiLanguage() === "ko" ? "ko" : "en"] : id;
   };
   const demandCoverageState: Partial<Record<DemandCategory, number>> = { ...(editedGood?.demandCoverage || {}) };
   const biomeOutputState: Partial<Record<number, number>> = { ...(editedGood?.biomeOutput || {}) };
