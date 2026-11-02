@@ -1,4 +1,5 @@
 import Alea from "alea";
+import { generateJapaneseItemName } from "./japanese-names";
 import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
 import { getGenerationLanguage } from "@/services/generation-language";
 import { itemOrigin, synchronizeUniqueItemBonus } from "./unique-item-bonuses";
@@ -69,10 +70,13 @@ export function createWorldItem(
   const option = options[Math.floor(random() * options.length)];
   const item: WorldMagicItem = {
     id,
-    name: gf("{name}의 {form}", "{form} of {name}", {
-      name,
-      form: gt(TREASURE_FORMS[option.reference.category])
-    }).slice(0, 200),
+    name:
+      getGenerationLanguage() === "ja"
+        ? generateJapaneseItemName(gt(TREASURE_FORMS[option.reference.category]), Alea(`${seed}:${id}:ja-name-v1`))
+        : gf("{name}의 {form}", "{form} of {name}", {
+            name,
+            form: gt(TREASURE_FORMS[option.reference.category])
+          }).slice(0, 200),
     category: option.reference.category,
     rarity,
     unique: true,

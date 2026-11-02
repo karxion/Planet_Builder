@@ -2,7 +2,10 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { initMapNavigation } from "./map-navigation";
 
-vi.mock("@/services/ui-language", () => ({ getUiLanguage: () => "ko" }));
+vi.mock("@/services/ui-language", async importOriginal => ({
+  ...(await importOriginal<typeof import("@/services/ui-language")>()),
+  getUiLanguage: () => "ko"
+}));
 let events: ReturnType<typeof vi.spyOn>;
 let viewport: EventTarget & { width: number; height: number; scale: number };
 let refit: ReturnType<typeof vi.fn>;

@@ -1,5 +1,6 @@
 import Alea from "alea";
-import { synchronizeSpaceContent } from "./space-content";
+import { getGenerationLanguage } from "@/services/generation-language";
+import { spaceCityName, synchronizeSpaceContent } from "./space-content";
 import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
 import { UNDERGROUND_DEPTHS, undergroundLevel } from "@/data/underground";
 import type { HollowEntranceStyle, HollowIllumination, UndergroundMode, UndergroundSurface } from "@/types/underground";
@@ -157,6 +158,8 @@ export function generateUnderground(
           number: i + 1
         })
       );
+      if (city && getGenerationLanguage() === "ja")
+        site.name = spaceCityName(`${options.seed}:${levelId}:${i}`, "underground");
       site.factionId = `ug-faction:${Math.min(2, Math.floor((point.x / COLUMNS) * 3))}`;
       if (city) {
         site.population = 800 + Math.floor(rng() * 70) * 100;

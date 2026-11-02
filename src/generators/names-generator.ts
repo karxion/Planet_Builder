@@ -1,4 +1,5 @@
 import { capitalize, isVowel, last, P, ra, rand } from "../utils";
+import { generateJapaneseName } from "./japanese-names";
 import { generateKoreanName } from "./korean-world-names";
 import { getGenerationLanguage } from "@/services/generation-language";
 
@@ -78,6 +79,7 @@ class NamesGenerator {
   // generate name using Markov's chain
   getBase(base: number, min?: number, max?: number, dupl?: string): string {
     if (getGenerationLanguage() === "ko") return generateKoreanName();
+    if (getGenerationLanguage() === "ja") return generateJapaneseName();
     if (base === undefined) {
       ERROR && console.error("Please define a base");
       return "ERROR";
@@ -210,7 +212,8 @@ class NamesGenerator {
 
   // generate state name based on capital or random name and culture-specific suffix
   getState(name: string, culture: number, base?: number): string {
-    if (/[가-힣]/.test(name)) return name;
+    if (/[가-힣ァ-ヶ]/.test(name)) return name;
+    if (getGenerationLanguage() === "ja") return generateJapaneseName();
     if (name === undefined) {
       ERROR && console.error("Please define a base name");
       return "ERROR";
@@ -303,7 +306,7 @@ class NamesGenerator {
     const min = nameBases[base].min - 1;
     const max = Math.max(nameBases[base].max - 3, min);
     const baseName = this.getBase(base, min, max, "") as string;
-    const name = getGenerationLanguage() === "ko" ? baseName : P(0.7) ? this.addSuffix(baseName) : baseName;
+    const name = getGenerationLanguage() !== "en" ? baseName : P(0.7) ? this.addSuffix(baseName) : baseName;
     mapName.value = name;
   }
 

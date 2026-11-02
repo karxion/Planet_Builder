@@ -1,5 +1,6 @@
 import Alea from "alea";
-import { synchronizeSpaceContent } from "./space-content";
+import { getGenerationLanguage } from "@/services/generation-language";
+import { spaceCityName, synchronizeSpaceContent } from "./space-content";
 import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
 import { HOLLOW_REFERENCE_DEPTH } from "@/data/underground";
 import type { UndergroundCell } from "@/types/underground";
@@ -134,6 +135,7 @@ export function generateHollowWorld(
       gf("내부 거주지 {number}", "Inner settlement {number}", { number: n + 1 }),
       faction
     );
+    if (getGenerationLanguage() === "ja") city.name = spaceCityName(`${options.seed}:hollow:${n}`, "underground");
     settlements.push(city);
     add(
       `territory:${n}`,
@@ -200,18 +202,20 @@ export function generateHollowWorld(
     let best = Infinity;
     // Select a separate geographic site, never an icon offset from a settlement.
     // Polar gates keep their latitude; ordinary gates prefer nearby surface land.
-    const positions = entranceStyle === "polar"
-      ? [source, ...Array.from({ length: columns }, (_, x) => ({ x: (x + 0.5) / columns, y: source.y }))]
-      : cells.map((_, i) => point(i));
+    const positions =
+      entranceStyle === "polar"
+        ? [source, ...Array.from({ length: columns }, (_, x) => ({ x: (x + 0.5) / columns, y: source.y }))]
+        : cells.map((_, i) => point(i));
     for (const p of positions) {
       const distance = Math.hypot(p.x - source.x, p.y - source.y);
       if (distance > 0.18 || p.x < 0.04 || p.x > 0.96) continue;
       if (entranceStyle !== "polar" && (p.y < 0.04 || p.y > 0.96)) continue;
       if (cities.some(c => Math.hypot(c.x - p.x, c.y - p.y) < 0.03)) continue;
       if (chosen.some(e => Math.hypot(e.x - p.x, e.y - p.y) < 0.14)) continue;
-      const score = entranceStyle === "polar"
-        ? distance
-        : Math.abs(distance - 0.055) + (cells[cell(p)] === 2 ? 0 : 0.07) + gatewayRng() * 0.002;
+      const score =
+        entranceStyle === "polar"
+          ? distance
+          : Math.abs(distance - 0.055) + (cells[cell(p)] === 2 ? 0 : 0.07) + gatewayRng() * 0.002;
       if (score < best) {
         best = score;
         entry = { ...p, name: source.name };

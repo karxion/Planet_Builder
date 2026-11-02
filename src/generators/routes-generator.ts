@@ -1,5 +1,7 @@
 import { curveCatmullRom, line } from "d3";
 import Delaunator from "delaunator";
+import { getGenerationLanguage } from "@/services/generation-language";
+import { generateJapaneseName } from "./japanese-names";
 import { distanceSquared, findClosestCell, findPath, getAdjective, isLand, ra, rn, round, rw } from "../utils";
 import { meander } from "../utils/pathUtils";
 import type { Burg } from "./burgs-generator";
@@ -835,6 +837,10 @@ class RoutesModule {
   }
 
   generateName({ group, points }: { group: string; points: number[][] }): string {
+    if (getGenerationLanguage() === "ja") {
+      const name = generateJapaneseName();
+      return `${name}${group === "searoutes" ? "航路" : group === "trails" ? "小道" : "街道"}`;
+    }
     if (points.length < 4) return "Unnamed route segment";
 
     function getBurgName() {

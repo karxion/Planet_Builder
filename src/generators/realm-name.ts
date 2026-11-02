@@ -1,4 +1,5 @@
 import Alea from "alea";
+import { generateJapaneseName } from "./japanese-names";
 import { getGenerationLanguage, type GenerationLanguage } from "@/services/generation-language";
 
 const parts = [
@@ -49,9 +50,12 @@ const parts = [
 /** Independent seeded vocabulary: does not consume the terrain generator's RNG. */
 export function generateRealmName(seed: string, language: GenerationLanguage = getGenerationLanguage()): string {
   const rng = Alea(`realm-name:${seed}`);
+  if (language === "ja") return generateJapaneseName(rng);
   return parts.map(group => group[Math.floor(rng() * group.length)][language === "ko" ? 0 : 1]).join("");
 }
 
 export function isDefaultRealmName(name: string): boolean {
-  return ["", "새로운 판타지 행성", "new fantasy planet"].includes(name.trim().replace(/\s+/g, " ").toLowerCase());
+  return ["", "새로운 판타지 행성", "new fantasy planet", "新しいファンタジー惑星"].includes(
+    name.trim().replace(/\s+/g, " ").toLowerCase()
+  );
 }

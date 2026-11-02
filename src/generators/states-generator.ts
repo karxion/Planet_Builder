@@ -700,6 +700,7 @@ class StatesModule {
   }
 
   getFullName(state: State) {
+    if (/[ァ-ヶ]/.test(state.name)) return `${state.name}${state.formName ? gt(state.formName, "ja") : ""}`;
     if (/[가-힣]/.test(state.name)) return koreanStateFullName(state);
     // state forms requiring Adjective + Name, all other forms use scheme Form + Of + Name
     const adjForms = [

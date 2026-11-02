@@ -652,7 +652,11 @@ export function translateMarkerText(source: string, language: Language): string 
 }
 
 export function translateMarkerName(source: string, language: Language): string {
-  if (language === "ja") return japaneseText(source);
+  if (language === "ja") {
+    // Replace authored descriptors, retaining the generated place-name portion verbatim.
+    const name = source.replace(/^The /, "").replace(/^Hot Springs of (.+)$/, "$1 Hot Springs");
+    return japaneseText(name.replace(termPattern, word => generatedText(word, "ja")));
+  }
   if (language === "en") return source === "인물 조우" ? "Local Encounter" : source;
   return markerTerms(source.replace(/^The /, "").replace(/^Hot Springs of (.+)$/, "$1 Hot Springs"));
 }

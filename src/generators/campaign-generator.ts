@@ -1,4 +1,6 @@
 import Alea from "alea";
+import { getGenerationLanguage } from "@/services/generation-language";
+import { generateJapanesePersonName } from "./japanese-names";
 import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
 import { MAJOR_NPC_GOALS } from "@/data/npc-progression";
 import type { AdministrativeUnit, CampaignWorld, NpcTemplateId, WorldNpc } from "@/types/campaign-world";
@@ -82,7 +84,7 @@ export function buildAdministration(input: AdministrativeSnapshot): Administrati
         level: "region",
         sourceId: first.id,
         stateId: state.id,
-        name: gf("{name} 지역", "{name} Region", { name: first.name.replace(/ 영지$| Fief$/, "") }),
+        name: gf("{name} 지역", "{name} Region", { name: first.name.replace(/ 영지$| Fief$|領$/, "") }),
         parentId: countryId,
         x: first.x,
         y: first.y
@@ -176,10 +178,15 @@ export function generateVillageNpcs(
     const pick = <T>(values: T[]): T => values[Math.floor(identityRandom() * values.length)];
     const progression = generateNpcProgression(worldSeed, id, village, index, context);
     const professionRole = (index === 0 && !isNpcCity(village)) || index === 2 ? role : npcProfession(progression);
+    // Keep the legacy identity stream stable across languages and use a separate name stream.
+    const legacyName = `${gt(pick(firstNames))} ${gt(pick(lastNames))}`;
     return {
       id,
       villageId: `village:${village.id}`,
-      name: `${gt(pick(firstNames))} ${gt(pick(lastNames))}`,
+      name:
+        getGenerationLanguage() === "ja"
+          ? generateJapanesePersonName(Alea(`${worldSeed}:${id}:ja-name-v1`))
+          : legacyName,
       role: gt(professionRole),
       templateId,
       appearance: gt(pick(appearances)),
