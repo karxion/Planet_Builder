@@ -196,18 +196,12 @@ describe("ProjectCodec", () => {
   });
 
   it("accepts the inclusive byte limit", async () => {
+    // The reported size is exactly MAX_PROJECT_BYTES, which must be accepted (the limit is inclusive).
+    // Spoof the blob size instead of a stream chunk's byteLength: TextDecoder reads a chunk through its
+    // byteLength, so an inflated chunk would decode as empty and never reach the JSON parse below.
     const project = createProject();
-    const chunk = new TextEncoder().encode(JSON.stringify(project));
-    Object.defineProperty(chunk, "byteLength", { value: MAX_PROJECT_BYTES });
-    const blob = new Blob(["plain"]);
-    vi.spyOn(blob, "stream").mockReturnValue(
-      new ReadableStream({
-        start(controller) {
-          controller.enqueue(chunk);
-          controller.close();
-        }
-      })
-    );
+    const blob = new Blob([JSON.stringify(project)]);
+    Object.defineProperty(blob, "size", { value: MAX_PROJECT_BYTES });
     expect(await decodePlanetProject(blob)).toEqual(project);
   });
 
