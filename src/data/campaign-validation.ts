@@ -1,6 +1,6 @@
+import { isNpcPortrait } from "@/data/npc-portrait";
 import { COMMONER_CR_PROFILES, COUNTRY_ARCHETYPES, NPC_CLASSES, NPC_RANKS, NPC_SCOPES } from "@/data/npc-progression";
 import { isRealmHeritage } from "@/data/realm-heritage-validation";
-import { isNpcPortrait } from "@/data/npc-portrait";
 import { isItemLibrary } from "@/data/world-item-validation";
 import type { CampaignWorld, NpcProgression } from "@/types/campaign-world";
 

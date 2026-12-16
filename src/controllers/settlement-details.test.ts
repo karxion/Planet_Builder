@@ -114,12 +114,14 @@ describe("city details and map tools", () => {
 });
 
 it("persists manual tactical dimensions across reopen and rejects invalid pixel budgets", () => {
- openSettlementMap(burg);
- const dialog=document.querySelector<HTMLDialogElement>('#fpb-city-map-dialog')!;
- [...dialog.querySelectorAll('button')].find(b=>b.textContent==='전투 지도')!.click();
- const preset=dialog.querySelector<HTMLSelectElement>('[data-battle-preset]')!;preset.value='large';preset.dispatchEvent(new Event('change'));
- dialog.querySelector<HTMLFormElement>('.fpb-battle-size')!.dispatchEvent(new Event('submit',{cancelable:true}));
- expect(burg.settlement?.battleMap).toEqual({columns:72,rows:41,cellPixels:64});
- openSettlementMap(burg);
- expect(document.querySelector<HTMLInputElement>('[data-battle-columns]')!.value).toBe('72');
+  openSettlementMap(burg);
+  const dialog = document.querySelector<HTMLDialogElement>("#fpb-city-map-dialog")!;
+  [...dialog.querySelectorAll("button")].find(b => b.textContent === "전투 지도")!.click();
+  const preset = dialog.querySelector<HTMLSelectElement>("[data-battle-preset]")!;
+  preset.value = "large";
+  preset.dispatchEvent(new Event("change"));
+  dialog.querySelector<HTMLFormElement>(".fpb-battle-size")!.dispatchEvent(new Event("submit", { cancelable: true }));
+  expect(burg.settlement?.battleMap).toEqual({ columns: 72, rows: 41, cellPixels: 64 });
+  openSettlementMap(burg);
+  expect(document.querySelector<HTMLInputElement>("[data-battle-columns]")!.value).toBe("72");
 });

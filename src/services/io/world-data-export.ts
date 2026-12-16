@@ -6,14 +6,6 @@ import {
 } from "@/data/magic-item-references";
 import { isNpcPortrait } from "@/data/npc-portrait";
 import {
-  UNIQUE_ITEM_POLICY,
-  UNIQUE_ITEM_LIMITS,
-  UNIQUE_ITEM_EQUIPMENT,
-  UNIQUE_ITEM_CONSUMABLE,
-  uniqueItemBonusLines
-} from "@/data/unique-item-bonuses";
-import { createUniqueItemBonus, itemOrigin } from "@/generators/unique-item-bonuses";
-import {
   COUNTRY_ARCHETYPES,
   NPC_CLASSES,
   NPC_EPIC_MIN_LEVEL,
@@ -22,17 +14,25 @@ import {
   NPC_TIER_RANGES
 } from "@/data/npc-progression";
 import { NPC_STAT_BLOCKS, SRD_ATTRIBUTION, SRD_URL } from "@/data/npc-stat-blocks";
+import {
+  UNIQUE_ITEM_CONSUMABLE,
+  UNIQUE_ITEM_EQUIPMENT,
+  UNIQUE_ITEM_LIMITS,
+  UNIQUE_ITEM_POLICY,
+  uniqueItemBonusLines
+} from "@/data/unique-item-bonuses";
 import { npcCombatProfile, npcCommonerProfile, npcTier } from "@/generators/npc-progression";
+import { createUniqueItemBonus, itemOrigin } from "@/generators/unique-item-bonuses";
 import { ITEM_RARITY_LABELS } from "@/generators/world-items";
 import { translateText } from "@/services/ui-language";
 import type { AdministrativeUnit } from "@/types/campaign-world";
-import { encodeCsvRows } from "./csv";
 import type {
   DataExportOptions,
   DataExportScope,
   WorldDataExport,
   WorldDataExportSource
 } from "@/types/world-data-export";
+import { encodeCsvRows } from "./csv";
 
 const LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
 const ITEM_ATTRIBUTION = `This work includes material from the System Reference Document 5.1 and System Reference Document 5.2.1 by Wizards of the Coast LLC, available at ${MAGIC_ITEM_SOURCES["2014"].url} and ${MAGIC_ITEM_SOURCES["2024"].url}. The SRDs are licensed under CC BY 4.0: ${LICENSE_URL}`;

@@ -1,9 +1,9 @@
-import type { AdventureSnapshot } from "@/types/adventure-site";
-import type { WorldSpacesData } from "@/types/world-spaces";
+import { isDungeonLocation } from "@/data/dungeon-locations";
 import { dungeonFloorCell, dungeonInSpace, dungeonSpaceLabel } from "@/data/dungeon-spaces";
 import { siteInActiveLevel } from "@/data/underground";
+import type { AdventureSnapshot } from "@/types/adventure-site";
+import type { WorldSpacesData } from "@/types/world-spaces";
 import type { Marker } from "./markers-generator";
-import { isDungeonLocation } from "@/data/dungeon-locations";
 
 export function spaceAdventureSnapshot(
   data: WorldSpacesData,

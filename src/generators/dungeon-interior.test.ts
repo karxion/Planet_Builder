@@ -132,46 +132,38 @@ describe("Dungeon interiors", () => {
     cleanDungeonInterior(marker);
     expect(marker).not.toHaveProperty("interior");
   });
-  it.each([
-    "tiles",
-    "room",
-    "overlap",
-    "monster",
-    "trap",
-    "loot",
-    "boss",
-    "target",
-    "size",
-    "secret"
-  ])("rejects corrupted %s data", kind => {
-    const dungeon = generate("hell");
-    if (kind === "tiles") dungeon.tiles = dungeon.tiles.replace("0", "X");
-    if (kind === "room") dungeon.rooms[0].width = 10000;
-    if (kind === "overlap")
-      dungeon.features[1] = {
-        ...dungeon.features[1],
-        x: dungeon.features[0].x,
-        y: dungeon.features[0].y,
-        roomId: dungeon.features[0].roomId
-      };
-    if (kind === "monster") {
-      const feature = dungeon.features.find(feature => feature.kind === "monster")!;
-      if (feature.kind === "monster") feature.monsterId = "fake";
+  it.each(["tiles", "room", "overlap", "monster", "trap", "loot", "boss", "target", "size", "secret"])(
+    "rejects corrupted %s data",
+    kind => {
+      const dungeon = generate("hell");
+      if (kind === "tiles") dungeon.tiles = dungeon.tiles.replace("0", "X");
+      if (kind === "room") dungeon.rooms[0].width = 10000;
+      if (kind === "overlap")
+        dungeon.features[1] = {
+          ...dungeon.features[1],
+          x: dungeon.features[0].x,
+          y: dungeon.features[0].y,
+          roomId: dungeon.features[0].roomId
+        };
+      if (kind === "monster") {
+        const feature = dungeon.features.find(feature => feature.kind === "monster")!;
+        if (feature.kind === "monster") feature.monsterId = "fake";
+      }
+      if (kind === "trap") {
+        const feature = dungeon.features.find(feature => feature.kind === "trap")!;
+        if (feature.kind === "trap") feature.dc = Infinity;
+      }
+      if (kind === "loot") {
+        const feature = dungeon.features.find(feature => feature.kind === "chest")!;
+        if (feature.kind === "chest") feature.itemId = "<script>";
+      }
+      if (kind === "boss") dungeon.bossRoomId = dungeon.entranceRoomId;
+      if (kind === "target") dungeon.targetCr = 99;
+      if (kind === "size") dungeon.width = 999999;
+      if (kind === "secret") dungeon.rooms[0].secret = true;
+      expect(isDungeonInterior(dungeon)).toBe(false);
     }
-    if (kind === "trap") {
-      const feature = dungeon.features.find(feature => feature.kind === "trap")!;
-      if (feature.kind === "trap") feature.dc = Infinity;
-    }
-    if (kind === "loot") {
-      const feature = dungeon.features.find(feature => feature.kind === "chest")!;
-      if (feature.kind === "chest") feature.itemId = "<script>";
-    }
-    if (kind === "boss") dungeon.bossRoomId = dungeon.entranceRoomId;
-    if (kind === "target") dungeon.targetCr = 99;
-    if (kind === "size") dungeon.width = 999999;
-    if (kind === "secret") dungeon.rooms[0].secret = true;
-    expect(isDungeonInterior(dungeon)).toBe(false);
-  });
+  );
 });
 
 it("accepts and roundtrips a custom battle viewport without changing dungeon geometry", async () => {

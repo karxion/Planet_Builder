@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { dungeonFloorCell, dungeonInSpace, markerSpace } from "@/data/dungeon-spaces";
-import { emptyWorldSpaces } from "@/services/world-spaces/model";
-import { generateUnderwater } from "./underwater";
-import { generateUnderground } from "./underground";
-import { populateAdventureMarkers } from "./adventure-site-markers";
 import { prepareSpaceDungeons } from "@/controllers/space-dungeons";
-import type { PackedGraph } from "@/types/PackedGraph";
+import { dungeonFloorCell, dungeonInSpace, markerSpace } from "@/data/dungeon-spaces";
 import { drawWorldSpaces } from "@/renderers/world-spaces";
+import { emptyWorldSpaces } from "@/services/world-spaces/model";
+import type { PackedGraph } from "@/types/PackedGraph";
+import { populateAdventureMarkers } from "./adventure-site-markers";
+import { generateUnderground } from "./underground";
+import { generateUnderwater } from "./underwater";
 
 const width = 1000,
   height = 600;

@@ -1,6 +1,6 @@
 import Alea from "alea";
-import { generatedText as gt } from "@/utils/generation-text";
 import { color, shuffler } from "d3";
+import { generatedText as gt } from "@/utils/generation-text";
 import type { PackedGraph } from "../types/PackedGraph";
 import type { CultureType } from "./cultures-generator";
 

@@ -1,7 +1,7 @@
 import Alea from "alea";
 import manifest from "@/data/subsurface-image-manifest.json";
-import type { WorldSpacesData } from "@/types/world-spaces";
 import { getUiLanguage } from "@/services/ui-language";
+import type { WorldSpacesData } from "@/types/world-spaces";
 
 export type SubsurfaceAssetId = keyof typeof manifest;
 const NS = "http://www.w3.org/2000/svg";

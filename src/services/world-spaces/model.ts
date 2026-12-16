@@ -1,9 +1,9 @@
-import { HOLLOW_REFERENCE_DEPTH, isUndergroundMap, UNDERGROUND_DEPTHS, undergroundIndex } from "@/data/underground";
-import { isUnderwaterMap, SEA_RELATIONS, seabedIndex } from "@/data/underwater";
-import { SITE_KINDS, SPACE_IDS, type SpaceSite, TERRAIN_KINDS, type WorldSpacesData } from "@/types/world-spaces";
-import { spaceCityName, synchronizeSpaceContent } from "@/generators/space-content";
 import { isNpcProgression } from "@/data/campaign-validation";
 import { isSpaceLayers } from "@/data/space-layers";
+import { HOLLOW_REFERENCE_DEPTH, isUndergroundMap, UNDERGROUND_DEPTHS, undergroundIndex } from "@/data/underground";
+import { isUnderwaterMap, SEA_RELATIONS, seabedIndex } from "@/data/underwater";
+import { spaceCityName, synchronizeSpaceContent } from "@/generators/space-content";
+import { SITE_KINDS, SPACE_IDS, type SpaceSite, TERRAIN_KINDS, type WorldSpacesData } from "@/types/world-spaces";
 
 const record = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === "object" && !Array.isArray(value);

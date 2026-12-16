@@ -1,8 +1,8 @@
 import Alea from "alea";
-import { generatedText as gt } from "@/utils/generation-text";
 import { type QuadtreeLeaf, quadtree } from "d3";
 import { ADVENTURE_MONSTER_BY_ID, ADVENTURE_THEMES } from "@/data/adventure-sites";
 import type { AdventurePlacementResult, AdventureSettings, AdventureSnapshot } from "@/types/adventure-site";
+import { generatedText as gt } from "@/utils/generation-text";
 
 export function defaultAdventureSettings(width: number, height: number): AdventureSettings {
   const span = Math.min(width, height);

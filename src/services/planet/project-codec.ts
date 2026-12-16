@@ -1,7 +1,7 @@
+import { ImportSizeLimitError, MAX_IMPORT_BYTES, readBoundedStream } from "@/services/io/bounded-stream";
 import type { PlanetProject, PlanetSettings, PlanetViewMode } from "@/types/planet-project";
 import { DEFAULT_PLANET_SETTINGS } from "@/types/planet-project";
 import { isPlanetProject } from "./project-validation";
-import { ImportSizeLimitError, MAX_IMPORT_BYTES, readBoundedStream } from "@/services/io/bounded-stream";
 
 const MIME_TYPE = "application/x-fantasy-planet-builder";
 const GZIP_MAGIC = [0x1f, 0x8b] as const;

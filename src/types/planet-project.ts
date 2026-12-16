@@ -1,5 +1,5 @@
-import type { WorldSpacesData } from "./world-spaces";
 import type { CampaignWorld } from "./campaign-world";
+import type { WorldSpacesData } from "./world-spaces";
 
 export type PlanetViewMode = "map" | "globe";
 

@@ -1,6 +1,6 @@
 import { MAJOR_NPC_GOALS } from "@/data/npc-progression";
-import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
 import type { CampaignWorld } from "@/types/campaign-world";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
 import { type AdministrativeSnapshot, generateVillageNpcs } from "./campaign-generator";
 import { buildNpcContexts, generateNpcProgression, npcProfession } from "./npc-progression";
 

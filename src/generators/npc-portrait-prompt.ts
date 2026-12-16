@@ -1,6 +1,6 @@
 import { NPC_CLASSES, NPC_RANKS } from "@/data/npc-progression";
-import type { WorldNpc } from "@/types/campaign-world";
 import { getGenerationLanguage } from "@/services/generation-language";
+import type { WorldNpc } from "@/types/campaign-world";
 import { generatedText as gt } from "@/utils/generation-text";
 
 export function npcPortraitPrompt(npc: WorldNpc): string {

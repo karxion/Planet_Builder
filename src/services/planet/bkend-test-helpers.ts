@@ -64,6 +64,12 @@ export function bkendPlanetProject(): PlanetProject {
 }
 
 export function bkendRevision(project: CloudProject = bkendCloudProject()) {
-  return { ...project, id: `record:${project.revision}`, projectId: project.id,
-    revisionKey: JSON.stringify([project.id, project.revision]), projectCreatedAt: project.createdAt, deleted: false };
+  return {
+    ...project,
+    id: `record:${project.revision}`,
+    projectId: project.id,
+    revisionKey: JSON.stringify([project.id, project.revision]),
+    projectCreatedAt: project.createdAt,
+    deleted: false
+  };
 }

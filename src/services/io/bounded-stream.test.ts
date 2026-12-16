@@ -28,6 +28,19 @@ describe("Bounded import streams", () => {
     expect(cancel).toHaveBeenCalledOnce();
     expect(stream.locked).toBe(false);
   });
+  it("accepts cumulative bytes that land exactly on the limit", async () => {
+    const consume = vi.fn();
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new Uint8Array(3));
+        controller.enqueue(new Uint8Array(3));
+        controller.close();
+      }
+    });
+    await readBoundedStream(stream, consume, 6);
+    expect(consume).toHaveBeenCalledTimes(2);
+    expect(stream.locked).toBe(false);
+  });
   it("cancels and releases the reader if decoding fails", async () => {
     const cancel = vi.fn();
     const stream = new ReadableStream<Uint8Array>({

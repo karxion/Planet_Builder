@@ -14,24 +14,60 @@ export const UI_TRANSLATIONS: readonly (readonly [string, string])[] = [
   ["Underwater map", "수중 지도"],
   ["Underground map", "지저 지도"],
   ["More views", "추가 보기"],
-  ["Cloud concurrency protection must be configured. Save a local FPB file instead", "클라우드 충돌 방지 설정이 필요합니다. 로컬 FPB 파일로 저장해 주세요"],
+  [
+    "Cloud concurrency protection must be configured. Save a local FPB file instead",
+    "클라우드 충돌 방지 설정이 필요합니다. 로컬 FPB 파일로 저장해 주세요"
+  ],
   ["Invalid cloud revision list", "클라우드 리비전 목록이 올바르지 않습니다"],
   ["Invalid cloud revision response", "클라우드 리비전 응답이 올바르지 않습니다"],
   ["Cloud save response does not match", "클라우드 저장 응답이 일치하지 않습니다"],
-  ["Cloud revision list limit exceeded. Contact the administrator", "클라우드 리비전 목록 제한을 초과했습니다. 관리자에게 문의해 주세요"],
+  [
+    "Cloud revision list limit exceeded. Contact the administrator",
+    "클라우드 리비전 목록 제한을 초과했습니다. 관리자에게 문의해 주세요"
+  ],
   ["Check the project name", "프로젝트 이름을 확인해주세요"],
   ["Unique Bonus Traits", "유니크 추가 특성"],
-  ["App-created traits · Separate from official SRD abilities · GM approval required", "앱 창작 특성 · 공식 SRD 능력과 별도 · GM 승인 필요"],
+  [
+    "App-created traits · Separate from official SRD abilities · GM approval required",
+    "앱 창작 특성 · 공식 SRD 능력과 별도 · GM 승인 필요"
+  ],
   ["Skill Check", "기술 판정"],
-  ["Athletics", "운동"], ["Stealth", "은신"], ["Perception", "지각"], ["Arcana", "비전학"],
-  ["Insight", "통찰"], ["Persuasion", "설득"], ["Survival", "생존"], ["Medicine", "의학"],
-  ["On an attack hit, add {value}d6 force damage (one chosen hit)", "공격 적중 시 역장 피해 {value}d6 추가 (선택한 적중 1회)"],
-  ["On consumption, restore an extra {value}d6 HP (cannot exceed maximum HP)", "섭취 시 HP {value}d6 추가 회복 (최대 HP 초과 불가)"],
-  ["Gain {value} temporary HP (1 hour; does not stack with other temporary HP)", "추가 임시 HP {value} (1시간, 다른 임시 HP와 중첩 불가)"],
-  ["Those who recognize the item acknowledge its owner's authority or legacy. This does not automatically succeed on Persuasion checks.", "정체를 알아보는 인물에게 소유주의 권위·전승을 증명하는 상징으로 인정됩니다. 자동 설득 성공은 아닙니다."],
-  ["Skill bonuses from unique items do not stack; use the highest. Base attack bonuses, AC and spell DC remain unchanged.", "기술 보정은 다른 유니크 아이템과 중첩되지 않으며 가장 높은 값만 적용합니다. 기본 명중·AC·주문 DC는 변경하지 않습니다."],
-  ["Durable items grant bonus traits only while attuned, using the same slot as existing attunement. The additional effect is usable once per long rest. Temporary HP requires a Bonus Action.", "비소모품은 조율 중에만 추가 특성이 활성화됩니다. 기존 조율과 같은 슬롯을 사용하며, 추가 효과는 긴 휴식당 1회입니다. 임시 HP는 보너스 행동으로 획득합니다."],
-  ["Potions and scrolls trigger the additional effect once when consumed; their skill bonus lasts 1 hour. Normal consumption rules still apply.", "물약·두루마리는 소모할 때 추가 효과가 1회 발동하고 기술 보정은 1시간 지속됩니다. 소모품의 원래 소모 규칙은 유지됩니다."],
+  ["Athletics", "운동"],
+  ["Stealth", "은신"],
+  ["Perception", "지각"],
+  ["Arcana", "비전학"],
+  ["Insight", "통찰"],
+  ["Persuasion", "설득"],
+  ["Survival", "생존"],
+  ["Medicine", "의학"],
+  [
+    "On an attack hit, add {value}d6 force damage (one chosen hit)",
+    "공격 적중 시 역장 피해 {value}d6 추가 (선택한 적중 1회)"
+  ],
+  [
+    "On consumption, restore an extra {value}d6 HP (cannot exceed maximum HP)",
+    "섭취 시 HP {value}d6 추가 회복 (최대 HP 초과 불가)"
+  ],
+  [
+    "Gain {value} temporary HP (1 hour; does not stack with other temporary HP)",
+    "추가 임시 HP {value} (1시간, 다른 임시 HP와 중첩 불가)"
+  ],
+  [
+    "Those who recognize the item acknowledge its owner's authority or legacy. This does not automatically succeed on Persuasion checks.",
+    "정체를 알아보는 인물에게 소유주의 권위·전승을 증명하는 상징으로 인정됩니다. 자동 설득 성공은 아닙니다."
+  ],
+  [
+    "Skill bonuses from unique items do not stack; use the highest. Base attack bonuses, AC and spell DC remain unchanged.",
+    "기술 보정은 다른 유니크 아이템과 중첩되지 않으며 가장 높은 값만 적용합니다. 기본 명중·AC·주문 DC는 변경하지 않습니다."
+  ],
+  [
+    "Durable items grant bonus traits only while attuned, using the same slot as existing attunement. The additional effect is usable once per long rest. Temporary HP requires a Bonus Action.",
+    "비소모품은 조율 중에만 추가 특성이 활성화됩니다. 기존 조율과 같은 슬롯을 사용하며, 추가 효과는 긴 휴식당 1회입니다. 임시 HP는 보너스 행동으로 획득합니다."
+  ],
+  [
+    "Potions and scrolls trigger the additional effect once when consumed; their skill bonus lasts 1 hour. Normal consumption rules still apply.",
+    "물약·두루마리는 소모할 때 추가 효과가 1회 발동하고 기술 보정은 1시간 지속됩니다. 소모품의 원래 소모 규칙은 유지됩니다."
+  ],
   ["Country Relations", "국가 관계"],
   ["Relations Between Countries", "국가 간 관계"],
   ["Show Border Relation Tokens", "국경 관계 토큰 표시"],
@@ -44,7 +80,10 @@ export const UI_TRANSLATIONS: readonly (readonly [string, string])[] = [
   ["Blood Oath Alliance", "혈맹 관계"],
   ["Vassalage", "종속 관계"],
   ["Subject State", "종속국"],
-  ["Check the subject state to avoid a circular vassal relationship", "종속 관계가 순환하지 않도록 종속국을 확인해주세요"],
+  [
+    "Check the subject state to avoid a circular vassal relationship",
+    "종속 관계가 순환하지 않도록 종속국을 확인해주세요"
+  ],
   ["BloodAlly", "혈맹"],
   ["is bound by a blood oath to", "혈맹 관계이다"],
   ["Blood allies share a sworn bond beyond an ordinary alliance", "혈맹은 일반 동맹보다 강한 맹세로 연결된 관계입니다"],
@@ -74,32 +113,79 @@ export const UI_TRANSLATIONS: readonly (readonly [string, string])[] = [
   ["Reference Source", "출처"],
   ["License", "라이선스"],
   ["No Settlement", "소속 마을 없음"],
-  ["Epic · Narrative level only · No simplified combat statistics above level 20", "에픽 · 서사 레벨만 기록 · 21레벨 이상 간이 전투 수치 미제공"],
+  [
+    "Epic · Narrative level only · No simplified combat statistics above level 20",
+    "에픽 · 서사 레벨만 기록 · 21레벨 이상 간이 전투 수치 미제공"
+  ],
   ["Select", "선택"],
-  ["Edit Marker", "표식 편집"], ["Marker type", "표식 유형"], ["Edit marker", "표식 편집"],
-  ["Locate the marker", "표식 위치 보기"], ["Remove marker", "표식 삭제"],
+  ["Edit Marker", "표식 편집"],
+  ["Marker type", "표식 유형"],
+  ["Edit marker", "표식 편집"],
+  ["Locate the marker", "표식 위치 보기"],
+  ["Remove marker", "표식 삭제"],
   ["Pin marker (display only pinned markers)", "표식 고정 (고정된 표식만 표시)"],
-  ["Click to edit the Marker. Hold Shift to keep the associated note open", "클릭하여 표식을 편집합니다. Shift를 누르면 설명을 계속 표시합니다"],
-  ["Click to edit the Marker. Hold Shift to not close the assosiated note", "클릭하여 표식을 편집합니다. Shift를 누르면 설명을 계속 표시합니다"],
+  [
+    "Click to edit the Marker. Hold Shift to keep the associated note open",
+    "클릭하여 표식을 편집합니다. Shift를 누르면 설명을 계속 표시합니다"
+  ],
+  [
+    "Click to edit the Marker. Hold Shift to not close the assosiated note",
+    "클릭하여 표식을 편집합니다. Shift를 누르면 설명을 계속 표시합니다"
+  ],
   ["Click to edit the Route", "클릭하여 도로를 편집합니다"],
   ["Click to edit the Relief Icon", "클릭하여 지형 아이콘을 편집합니다"],
   ["Click to edit the Label", "클릭하여 이름표를 편집합니다"],
   ["Click to edit", "클릭하여 편집"],
   ["Click to view", "클릭하여 보기"],
-  ["Locked. Click to unlock the element and allow it to be changed by regeneration tools", "잠금 상태입니다. 클릭하여 잠금을 풀면 재생성 시 변경됩니다"],
-  ["Unlocked. Click to lock the element and prevent changes to it by regeneration tools", "잠금 해제 상태입니다. 클릭하여 잠그면 재생성 시 유지됩니다"],
-  ["No notes added. Click on an element (e.g. label or marker) and add a free text note", "아직 기록이 없습니다. 이름표나 표식을 선택해 기록을 작성하세요"],
+  [
+    "Locked. Click to unlock the element and allow it to be changed by regeneration tools",
+    "잠금 상태입니다. 클릭하여 잠금을 풀면 재생성 시 변경됩니다"
+  ],
+  [
+    "Unlocked. Click to lock the element and prevent changes to it by regeneration tools",
+    "잠금 해제 상태입니다. 클릭하여 잠그면 재생성 시 유지됩니다"
+  ],
+  [
+    "No notes added. Click on an element (e.g. label or marker) and add a free text note",
+    "아직 기록이 없습니다. 이름표나 표식을 선택해 기록을 작성하세요"
+  ],
   ["Note element is not found", "기록의 대상 요소를 찾을 수 없습니다"],
-  ["volcanoes", "화산"], ["hot-springs", "온천"], ["water-sources", "수원"], ["mines", "광산"],
-  ["bridges", "다리"], ["inns", "여관·선술집"], ["lighthouses", "등대"], ["waterfalls", "폭포"],
-  ["battlefields", "전장"], ["dungeons", "던전"], ["lake-monsters", "호수 괴물"], ["sea-monsters", "바다 괴물"],
-  ["hill-monsters", "구릉 괴물"], ["sacred-mountains", "성산"], ["sacred-forests", "신성한 숲"],
-  ["sacred-pineries", "신성한 소나무 숲"], ["sacred-palm-groves", "신성한 야자수 숲"],
-  ["brigands", "도적단"], ["pirates", "해적"], ["statues", "석상·비석"], ["ruins", "폐허"],
-  ["libraries", "도서관"], ["circuses", "순회 서커스"], ["jousts", "무술대회"], ["fairs", "장터"],
-  ["canoes", "나루터"], ["migration", "동물 이동"], ["dances", "연회·축제"], ["mirage", "신기루"],
-  ["caves", "동굴"], ["portals", "차원문"], ["rifts", "차원 균열"], ["disturbed-burials", "훼손된 무덤"],
-  ["necropolises", "죽음의 도시"], ["encounters", "인물 조우"], ["hostile-settlements", "적대 세력 거점"],
+  ["volcanoes", "화산"],
+  ["hot-springs", "온천"],
+  ["water-sources", "수원"],
+  ["mines", "광산"],
+  ["bridges", "다리"],
+  ["inns", "여관·선술집"],
+  ["lighthouses", "등대"],
+  ["waterfalls", "폭포"],
+  ["battlefields", "전장"],
+  ["dungeons", "던전"],
+  ["lake-monsters", "호수 괴물"],
+  ["sea-monsters", "바다 괴물"],
+  ["hill-monsters", "구릉 괴물"],
+  ["sacred-mountains", "성산"],
+  ["sacred-forests", "신성한 숲"],
+  ["sacred-pineries", "신성한 소나무 숲"],
+  ["sacred-palm-groves", "신성한 야자수 숲"],
+  ["brigands", "도적단"],
+  ["pirates", "해적"],
+  ["statues", "석상·비석"],
+  ["ruins", "폐허"],
+  ["libraries", "도서관"],
+  ["circuses", "순회 서커스"],
+  ["jousts", "무술대회"],
+  ["fairs", "장터"],
+  ["canoes", "나루터"],
+  ["migration", "동물 이동"],
+  ["dances", "연회·축제"],
+  ["mirage", "신기루"],
+  ["caves", "동굴"],
+  ["portals", "차원문"],
+  ["rifts", "차원 균열"],
+  ["disturbed-burials", "훼손된 무덤"],
+  ["necropolises", "죽음의 도시"],
+  ["encounters", "인물 조우"],
+  ["hostile-settlements", "적대 세력 거점"],
   ["Items", "아이템"],
   ["Magic Items", "매직 아이템"],
   ["World Magic Items", "세계의 매직 아이템"],
@@ -139,12 +225,17 @@ export const UI_TRANSLATIONS: readonly (readonly [string, string])[] = [
   ["Item Image", "아이템 이미지"],
   ["Delete the registered item image?", "등록된 아이템 이미지를 삭제할까요?"],
   ["Unable to open items. Please try again", "아이템 목록을 열지 못했습니다. 다시 시도해주세요"],
-  ["Common (rarity)", "커먼"], ["Uncommon", "언커먼"], ["Artifact", "아티팩트"],
+  ["Common (rarity)", "커먼"],
+  ["Uncommon", "언커먼"],
+  ["Artifact", "아티팩트"],
   ["Generate in ChatGPT", "ChatGPT에서 생성"],
   ["Register Image", "이미지 등록"],
   ["Delete Image", "이미지 삭제"],
   ["NPC Portrait", "NPC 초상화"],
-  ["Manual handoff · Copy the prompt, generate in ChatGPT, then register the image", "수동 연결 · 요청문을 복사해 ChatGPT에서 생성한 뒤 이미지를 등록해주세요"],
+  [
+    "Manual handoff · Copy the prompt, generate in ChatGPT, then register the image",
+    "수동 연결 · 요청문을 복사해 ChatGPT에서 생성한 뒤 이미지를 등록해주세요"
+  ],
   ["Copy failed. Please copy the selected prompt manually", "복사하지 못했습니다. 선택된 요청문을 직접 복사해주세요"],
   ["Processing image", "이미지 처리 중"],
   ["Image registered", "이미지 등록됨"],

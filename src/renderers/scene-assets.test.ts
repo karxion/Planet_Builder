@@ -5,26 +5,26 @@ import { SCENE_ASSET_IDS, sceneAsset, sceneAssetDefs } from "./scene-assets";
 
 afterEach(() => vi.unstubAllGlobals());
 describe("generated modular PNG asset library", () => {
-  it.each([
-    "overview",
-    "battle"
-  ] as const)("selects the proper half of each generated %s image without stretching it", view => {
-    const markup = `<svg xmlns="http://www.w3.org/2000/svg"><defs>${sceneAssetDefs(view)}</defs>${SCENE_ASSET_IDS.map((id, i) => sceneAsset(id, i * 40, 40, 30)).join("")}</svg>`;
-    const doc = new DOMParser().parseFromString(markup, "image/svg+xml");
-    expect(doc.querySelector("parsererror,script,foreignObject")).toBeNull();
-    expect(doc.querySelectorAll("symbol")).toHaveLength(8);
-    for (const id of SCENE_ASSET_IDS) {
-      const symbol = doc.getElementById(`scene-${id}`)!;
-      const image = symbol.querySelector("image")!;
-      expect(image.getAttribute("href")).toContain(`/assets/scene-maps/${id}.png`);
-      expect(symbol.getAttribute("viewBox")).toBe(
-        `${view === "battle" ? manifest[id].battleInset : 0} 0 ${manifest[id].width / 2 - (view === "battle" ? manifest[id].battleInset : 0)} ${manifest[id].height}`
-      );
-      expect(image.getAttribute("x")).toBe(String(view === "battle" ? -manifest[id].width / 2 : 0));
+  it.each(["overview", "battle"] as const)(
+    "selects the proper half of each generated %s image without stretching it",
+    view => {
+      const markup = `<svg xmlns="http://www.w3.org/2000/svg"><defs>${sceneAssetDefs(view)}</defs>${SCENE_ASSET_IDS.map((id, i) => sceneAsset(id, i * 40, 40, 30)).join("")}</svg>`;
+      const doc = new DOMParser().parseFromString(markup, "image/svg+xml");
+      expect(doc.querySelector("parsererror,script,foreignObject")).toBeNull();
+      expect(doc.querySelectorAll("symbol")).toHaveLength(8);
+      for (const id of SCENE_ASSET_IDS) {
+        const symbol = doc.getElementById(`scene-${id}`)!;
+        const image = symbol.querySelector("image")!;
+        expect(image.getAttribute("href")).toContain(`/assets/scene-maps/${id}.png`);
+        expect(symbol.getAttribute("viewBox")).toBe(
+          `${view === "battle" ? manifest[id].battleInset : 0} 0 ${manifest[id].width / 2 - (view === "battle" ? manifest[id].battleInset : 0)} ${manifest[id].height}`
+        );
+        expect(image.getAttribute("x")).toBe(String(view === "battle" ? -manifest[id].width / 2 : 0));
+      }
+      for (const node of doc.querySelectorAll("use"))
+        expect(doc.getElementById(node.getAttribute("href")!.slice(1))).not.toBeNull();
     }
-    for (const node of doc.querySelectorAll("use"))
-      expect(doc.getElementById(node.getAttribute("href")!.slice(1))).not.toBeNull();
-  });
+  );
   it("embeds actual PNG bytes once per image for independent exports", async () => {
     vi.resetModules();
     const { inlineSceneImages } = await import("./scene-assets");

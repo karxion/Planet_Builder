@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
-import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
-import type { CampaignWorld } from "@/types/campaign-world";
-import { prepareNpcPortrait } from "@/services/npc-portrait-image";
-import { isItemLibrary } from "@/data/world-item-validation";
+
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { isItemLibrary } from "@/data/world-item-validation";
+import { prepareNpcPortrait } from "@/services/npc-portrait-image";
+import type { CampaignWorld } from "@/types/campaign-world";
 
 const mocks = vi.hoisted(() => ({ get: vi.fn() }));
 vi.mock("@/controllers/campaign-world", () => ({ Campaign: { get: mocks.get } }));

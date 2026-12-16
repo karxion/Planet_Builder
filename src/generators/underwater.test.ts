@@ -21,19 +21,22 @@ function surface(): SeaSurface {
 const generate = () => generateUnderwater(emptyWorldSpaces(), "sea-test", surface());
 
 describe("seabed and aquatic realms", () => {
-  it.each(["sea-test", "outer-ocean", "coastal-towns"])("keeps all automatic cities inside the safe map area: %s", seed => {
-    const data = generateUnderwater(emptyWorldSpaces(), seed, surface());
-    const cities = data.sites.filter(s => s.kind === "city");
-    expect(cities.length).toBeGreaterThan(6);
-    for (const city of cities) {
-      expect(city.x).toBeGreaterThanOrEqual(0.08);
-      expect(city.x).toBeLessThanOrEqual(0.92);
-      expect(city.y).toBeGreaterThanOrEqual(0.08);
-      expect(city.y).toBeLessThanOrEqual(0.92);
-      expect(data.underwater!.depths[seabedIndex(data.underwater!, city.x, city.y)]).toBeGreaterThan(0);
+  it.each(["sea-test", "outer-ocean", "coastal-towns"])(
+    "keeps all automatic cities inside the safe map area: %s",
+    seed => {
+      const data = generateUnderwater(emptyWorldSpaces(), seed, surface());
+      const cities = data.sites.filter(s => s.kind === "city");
+      expect(cities.length).toBeGreaterThan(6);
+      for (const city of cities) {
+        expect(city.x).toBeGreaterThanOrEqual(0.08);
+        expect(city.x).toBeLessThanOrEqual(0.92);
+        expect(city.y).toBeGreaterThanOrEqual(0.08);
+        expect(city.y).toBeLessThanOrEqual(0.92);
+        expect(data.underwater!.depths[seabedIndex(data.underwater!, city.x, city.y)]).toBeGreaterThan(0);
+      }
+      expect(isWorldSpaces(data)).toBe(true);
     }
-    expect(isWorldSpaces(data)).toBe(true);
-  });
+  );
   it("does not fall back to inaccessible rim water when the interior is land", () => {
     const input = surface();
     input.heights = input.heights.map((_, i) => {
@@ -166,25 +169,21 @@ describe("seabed and aquatic realms", () => {
     const site = store.addSite("underwater", "city", 0.1, 0.1);
     expect(site.depth).toBe(map.depths[seabedIndex(map, 0.1, 0.1)]);
   });
-  it.each([
-    "bad-depth",
-    "sparse",
-    "land-owner",
-    "unknown-faction",
-    "duplicate-relation",
-    "bad-path"
-  ])("rejects corrupt %s", kind => {
-    const data = generate(),
-      m = data.underwater!;
-    if (kind === "bad-depth") m.depths[0] = -1;
-    if (kind === "sparse") m.depths = new Array(m.depths.length);
-    if (kind === "land-owner") m.owners[m.depths.indexOf(0)] = 1;
-    if (kind === "unknown-faction") m.factionIds[0] = "missing";
-    if (kind === "duplicate-relation")
-      data.relations!.push({ ...data.relations![0], from: data.relations![0].to, to: data.relations![0].from });
-    if (kind === "bad-path") data.links[0].path![0].x = 0.99;
-    expect(isWorldSpaces(data)).toBe(false);
-  });
+  it.each(["bad-depth", "sparse", "land-owner", "unknown-faction", "duplicate-relation", "bad-path"])(
+    "rejects corrupt %s",
+    kind => {
+      const data = generate(),
+        m = data.underwater!;
+      if (kind === "bad-depth") m.depths[0] = -1;
+      if (kind === "sparse") m.depths = new Array(m.depths.length);
+      if (kind === "land-owner") m.owners[m.depths.indexOf(0)] = 1;
+      if (kind === "unknown-faction") m.factionIds[0] = "missing";
+      if (kind === "duplicate-relation")
+        data.relations!.push({ ...data.relations![0], from: data.relations![0].to, to: data.relations![0].from });
+      if (kind === "bad-path") data.links[0].path![0].x = 0.99;
+      expect(isWorldSpaces(data)).toBe(false);
+    }
+  );
   it("roundtrips bathymetry, realms, routes and relations through compressed FPB", async () => {
     const p = createPlanetProject({
       mapPayload: `1.135|test\r\n${"x".repeat(150)}`,

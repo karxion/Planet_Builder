@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { isWorldMagicItem } from "@/data/world-item-validation";
 import { uniqueItemBonusLines } from "@/data/unique-item-bonuses";
 import {
   ITEM_ARCHETYPES,
@@ -8,10 +7,10 @@ import {
   UNIQUE_EFFECT_BY_ID,
   UNIQUE_EFFECT_COUNTS
 } from "@/data/unique-item-effects";
+import { isWorldMagicItem } from "@/data/world-item-validation";
 import { translateText } from "@/services/ui-language";
 import type { CampaignWorld } from "@/types/campaign-world";
 import type { MagicItemRarity } from "@/types/magic-item-reference";
-import { createWorldItem, synchronizeItemLibrary } from "./world-items";
 import {
   createUniqueItemBonus,
   geographyFromTerrain,
@@ -19,39 +18,36 @@ import {
   itemOrigin,
   synchronizeUniqueItemBonus
 } from "./unique-item-bonuses";
+import { createWorldItem, synchronizeItemLibrary } from "./world-items";
 
 describe("Contextual unique item effects", () => {
-  it.each<MagicItemRarity>([
-    "common",
-    "uncommon",
-    "rare",
-    "veryRare",
-    "legendary",
-    "artifact"
-  ])("assigns exactly the %s effect budget across all categories, nations and biomes", rarity => {
-    for (const category of ITEM_CATEGORIES)
-      for (const archetype of ITEM_ARCHETYPES)
-        for (const geography of ITEM_GEOGRAPHIES) {
-          const item = {
-            ...createWorldItem("seed", `item:${category}`, "보물"),
-            category,
-            rarity,
-            origin: { archetype, geography }
-          };
-          synchronizeUniqueItemBonus("seed", item);
-          const bonus = createUniqueItemBonus("seed", item)!;
-          expect(bonus.effects).toHaveLength(UNIQUE_EFFECT_COUNTS[rarity]);
-          expect(new Set(bonus.effects.map(effect => effect.id)).size).toBe(bonus.effects.length);
-          expect(new Set(bonus.effects.map(effect => effect.axis)).size).toBe(bonus.effects.length);
-          for (const effect of bonus.effects) {
-            const definition = UNIQUE_EFFECT_BY_ID.get(effect.id)!;
-            if (effect.axis === "category") expect(definition.theme).toBe(category);
-            if (effect.axis === "nation") expect(definition.theme).toBe(archetype);
-            if (effect.axis === "geography") expect(definition.theme).toBe(geography);
+  it.each<MagicItemRarity>(["common", "uncommon", "rare", "veryRare", "legendary", "artifact"])(
+    "assigns exactly the %s effect budget across all categories, nations and biomes",
+    rarity => {
+      for (const category of ITEM_CATEGORIES)
+        for (const archetype of ITEM_ARCHETYPES)
+          for (const geography of ITEM_GEOGRAPHIES) {
+            const item = {
+              ...createWorldItem("seed", `item:${category}`, "보물"),
+              category,
+              rarity,
+              origin: { archetype, geography }
+            };
+            synchronizeUniqueItemBonus("seed", item);
+            const bonus = createUniqueItemBonus("seed", item)!;
+            expect(bonus.effects).toHaveLength(UNIQUE_EFFECT_COUNTS[rarity]);
+            expect(new Set(bonus.effects.map(effect => effect.id)).size).toBe(bonus.effects.length);
+            expect(new Set(bonus.effects.map(effect => effect.axis)).size).toBe(bonus.effects.length);
+            for (const effect of bonus.effects) {
+              const definition = UNIQUE_EFFECT_BY_ID.get(effect.id)!;
+              if (effect.axis === "category") expect(definition.theme).toBe(category);
+              if (effect.axis === "nation") expect(definition.theme).toBe(archetype);
+              if (effect.axis === "geography") expect(definition.theme).toBe(geography);
+            }
+            expect(isWorldMagicItem(item)).toBe(true);
           }
-          expect(isWorldMagicItem(item)).toBe(true);
-        }
-  });
+    }
+  );
   it("retains powers on rename, transfer, toggling and repeated synchronization", () => {
     const item = createWorldItem("seed", "item:unique:1", "왕관");
     const bonus = createUniqueItemBonus("seed", item);
@@ -76,7 +72,9 @@ describe("Contextual unique item effects", () => {
         const bonus = createUniqueItemBonus("seed", { ...item, history })!;
         const effect = bonus.effects.find(effect => effect.axis === "history")!;
         expect(UNIQUE_EFFECT_BY_ID.get(effect.id)!.theme).toBe(itemCreationBackground(history));
-        bonus.effects.forEach(effect => selected.add(effect.id));
+        bonus.effects.forEach(effect => {
+          selected.add(effect.id);
+        });
       }
     }
     expect(selected.size).toBeGreaterThan(20);

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { anchoredMapObjects } from "@/utils/anchoredMapObjects";
-import { applyIndividualMapIcons, restoreIndividualMapIcons } from "./individual-map-icons";
 import { clearAnchoredMapObjects, drawAnchoredMapObjects } from "./anchored-map-objects";
+import { applyIndividualMapIcons, restoreIndividualMapIcons } from "./individual-map-icons";
 
 const markers = [
   { i: 0, cell: 1, x: 100, y: 80, icon: "M", type: "mine" },

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { isItemLibrary, isWorldMagicItem } from "@/data/world-item-validation";
 import { isCampaignWorld } from "@/data/campaign-validation";
-import { encodePlanetProject, decodePlanetProject, createPlanetProject } from "@/services/planet/project-codec";
-import { DEFAULT_PLANET_SETTINGS } from "@/types/planet-project";
+import { isItemLibrary, isWorldMagicItem } from "@/data/world-item-validation";
+import { createPlanetProject, decodePlanetProject, encodePlanetProject } from "@/services/planet/project-codec";
 import type { CampaignWorld } from "@/types/campaign-world";
+import { DEFAULT_PLANET_SETTINGS } from "@/types/planet-project";
 import { createWorldItem, itemImagePrompt, itemOwnerLabel, synchronizeItemLibrary } from "./world-items";
 
 const createWorld = (): CampaignWorld => ({

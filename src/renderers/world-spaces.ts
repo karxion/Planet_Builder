@@ -1,14 +1,14 @@
+import { isDungeonLocation } from "@/data/dungeon-locations";
+import { dungeonInSpace } from "@/data/dungeon-spaces";
+import { getRpgAsset } from "@/data/rpg-map-assets";
 import { siteInActiveLevel, undergroundLabel, undergroundLevel, undergroundModeLabel } from "@/data/underground";
+import type { Marker } from "@/generators/markers-generator";
 import type { SpaceSite, WorldSpace, WorldSpacesData } from "@/types/world-spaces";
+import { drawSeabedRelief, seabedReliefDefs } from "./seabed-relief";
+import { applySpaceLayers } from "./space-layers";
+import { subsurfaceDefs, subsurfaceMarker, subsurfaceScenery } from "./subsurface-assets";
 import { drawUndergroundTerrain } from "./underground-map";
 import { drawUnderwaterTerrain } from "./underwater-map";
-import { subsurfaceDefs, subsurfaceMarker, subsurfaceScenery } from "./subsurface-assets";
-import { applySpaceLayers } from "./space-layers";
-import { drawSeabedRelief, seabedReliefDefs } from "./seabed-relief";
-import type { Marker } from "@/generators/markers-generator";
-import { dungeonInSpace } from "@/data/dungeon-spaces";
-import { isDungeonLocation } from "@/data/dungeon-locations";
-import { getRpgAsset } from "@/data/rpg-map-assets";
 
 const NS = "http://www.w3.org/2000/svg";
 const element = (name: string, attrs: Record<string, string | number> = {}, text?: string) => {

@@ -1,5 +1,5 @@
-import { GENERATED_TRANSLATIONS_JA } from "@/data/generated-translations-ja";
 import { GENERATED_TRANSLATIONS } from "@/data/generated-translations";
+import { GENERATED_TRANSLATIONS_JA } from "@/data/generated-translations-ja";
 import { UI_TRANSLATIONS } from "@/data/ui-translations";
 import { japaneseText } from "@/data/ui-translations-ja";
 import { type GenerationLanguage, getGenerationLanguage } from "@/services/generation-language";

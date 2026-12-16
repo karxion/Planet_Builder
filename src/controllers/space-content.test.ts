@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
-import { WorldSpaces } from "@/services/world-spaces/state";
+import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from "vitest";
 import { EditorDrafts } from "@/services/editor-drafts";
+import { WorldSpaces } from "@/services/world-spaces/state";
 import { openSpaceContent } from "./space-content";
 
 let events: MockInstance<typeof window.addEventListener>;

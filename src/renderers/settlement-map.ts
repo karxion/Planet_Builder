@@ -1,7 +1,7 @@
 import { battleBox, battlePreset } from "@/data/battle-map";
 import type { BattleMapSettings } from "@/types/battle-map";
-import { sceneAsset, sceneAssetDefs } from "./scene-assets";
 import type { SettlementMap } from "@/types/settlement-map";
+import { sceneAsset, sceneAssetDefs } from "./scene-assets";
 
 const esc = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 const poly = (p: [number, number][]) => p.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");

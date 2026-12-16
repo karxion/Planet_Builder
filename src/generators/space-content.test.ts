@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { setGenerationLanguage } from "@/services/generation-language";
+import { createPlanetProject, decodePlanetProject, encodePlanetProject } from "@/services/planet/project-codec";
 import { emptyWorldSpaces, isWorldSpaces, WorldSpaceStore } from "@/services/world-spaces/model";
 import { DEFAULT_PLANET_SETTINGS } from "@/types/planet-project";
-import { createPlanetProject, decodePlanetProject, encodePlanetProject } from "@/services/planet/project-codec";
-import { generateUnderwater } from "./underwater";
-import { generateUnderground } from "./underground";
 import { synchronizeSpaceContent } from "./space-content";
+import { generateUnderground } from "./underground";
+import { generateUnderwater } from "./underwater";
 
 const surface = { columns: 32, rows: 24, heights: Array.from({ length: 768 }, (_, i) => (i % 32 < 9 ? 50 : 8)) };
 afterEach(() => setGenerationLanguage("ko"));

@@ -1,4 +1,4 @@
-import { SPACE_LAYER_IDS, spaceLayers, type SpaceLayerId } from "@/data/space-layers";
+import { SPACE_LAYER_IDS, type SpaceLayerId, spaceLayers } from "@/data/space-layers";
 import type { WorldSpacesData } from "@/types/world-spaces";
 
 const NS = "http://www.w3.org/2000/svg";

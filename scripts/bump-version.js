@@ -2,10 +2,13 @@
 "use strict";
 
 /**
- * Bump the project version (patch / minor / major).
+ * Bump the app version (patch / minor / major).
+ *
+ * The app version is the one in package.json (vite.config.ts copies it into build-info.json and
+ * the 정보 탭). public/versioning.js keeps the Azgaar engine / .map compatibility version (1.135.x),
+ * which is a separate number and is never changed by this script.
  *
  * Updates:
- *   - public/versioning.js   — VERSION constant
  *   - package.json           — "version" field
  *   - package-lock.json      — top-level "version" and packages[""].version fields
  *   - src/index.html         — ?v= cache-busting hashes for changed public/*.js files
@@ -31,7 +34,6 @@ const {execSync} = require("child_process");
 const repoRoot = path.resolve(__dirname, "..");
 const packageJsonPath = path.join(repoRoot, "package.json");
 const packageLockJsonPath = path.join(repoRoot, "package-lock.json");
-const versioningPath = path.join(repoRoot, "public", "versioning.js");
 const indexHtmlPath = path.join(repoRoot, "src", "index.html");
 
 // ---------------------------------------------------------------------------
@@ -47,10 +49,9 @@ function writeFile(filePath, content) {
 }
 
 function parseCurrentVersion() {
-  const content = readFile(versioningPath);
-  const match = content.match(/const VERSION = "(\d+\.\d+\.\d+)";/);
-  if (!match) throw new Error("Could not find VERSION constant in public/versioning.js");
-  return match[1];
+  const version = JSON.parse(readFile(packageJsonPath)).version;
+  if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`Could not find a semver "version" in package.json (got ${version})`);
+  return version;
 }
 
 function bumpVersion(version, type) {
@@ -123,14 +124,6 @@ function getChangedPublicJsFiles() {
 // ---------------------------------------------------------------------------
 // File updaters
 // ---------------------------------------------------------------------------
-
-function updateVersioningJs(newVersion, dry) {
-  const original = readFile(versioningPath);
-  const updated = original.replace(/const VERSION = "\d+\.\d+\.\d+";/, `const VERSION = "${newVersion}";`);
-  if (original === updated) throw new Error("Failed to update VERSION in public/versioning.js");
-  if (!dry) writeFile(versioningPath, updated);
-  console.log(`  public/versioning.js  →  ${newVersion}`);
-}
 
 function updatePackageJson(newVersion, dry) {
   const original = readFile(packageJsonPath);
@@ -274,7 +267,7 @@ async function main() {
   const args = argv.map(a => a.toLowerCase());
   const dry = args.includes("--dry-run");
 
-  // --base-version X.Y.Z  — version on master before this PR was merged.
+  // --base-version X.Y.Z  — app version on main before this PR was merged.
   // When provided, the script checks whether the developer already bumped
   // the version manually in their branch. If so, the increment is skipped
   // and only the ?v= hashes in index.html are refreshed.
@@ -311,7 +304,6 @@ async function main() {
   console.log(`\n[bump-version] ${bumpType}: ${currentVersion}  →  ${newVersion}\n`);
 
   const changedFiles = getChangedPublicJsFiles();
-  updateVersioningJs(newVersion, dry);
   updatePackageJson(newVersion, dry);
   updatePackageLockJson(newVersion, dry);
   updateIndexHtmlHashes(changedFiles, newVersion, dry);

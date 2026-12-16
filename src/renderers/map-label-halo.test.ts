@@ -4,26 +4,15 @@ import { applyMapLabelHalos, needsWhiteLabelHalo } from "./map-label-halo";
 afterEach(() => vi.unstubAllGlobals());
 
 describe("map label halo", () => {
-  it.each([
-    "black",
-    "#000",
-    "rgb(0, 0, 0)",
-    "#3e3e4b",
-    "#263333",
-    "#666"
-  ])("adds a white halo to black and neutral dark fills: %s", fill => expect(needsWhiteLabelHalo(fill)).toBe(true));
+  it.each(["black", "#000", "rgb(0, 0, 0)", "#3e3e4b", "#263333", "#666"])(
+    "adds a white halo to black and neutral dark fills: %s",
+    fill => expect(needsWhiteLabelHalo(fill)).toBe(true)
+  );
 
-  it.each([
-    "white",
-    "#fff",
-    "#ccc",
-    "red",
-    "#004477",
-    "#770000",
-    "none",
-    "transparent",
-    "url(#color)"
-  ])("preserves light, colored and non-solid fills: %s", fill => expect(needsWhiteLabelHalo(fill)).toBe(false));
+  it.each(["white", "#fff", "#ccc", "red", "#004477", "#770000", "none", "transparent", "url(#color)"])(
+    "preserves light, colored and non-solid fills: %s",
+    fill => expect(needsWhiteLabelHalo(fill)).toBe(false)
+  );
 
   it("embeds a thin exportable SVG rule once and removes the halo when text becomes light", () => {
     const attributes = new Map<string, string>();

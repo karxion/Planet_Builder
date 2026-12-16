@@ -1,16 +1,16 @@
 import Alea from "alea";
-import { generateJapaneseItemName } from "./japanese-names";
-import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
-import { getGenerationLanguage } from "@/services/generation-language";
-import { itemOrigin, synchronizeUniqueItemBonus } from "./unique-item-bonuses";
 import {
   ALL_REFERENCE_OPTIONS,
   MAGIC_ITEM_BY_ID,
   MAGIC_ITEM_CATEGORIES,
   TREASURE_FORMS
 } from "@/data/magic-item-references";
+import { getGenerationLanguage } from "@/services/generation-language";
 import type { CampaignWorld } from "@/types/campaign-world";
-import type { WorldMagicItem, ItemDungeonChoice, ItemLibrary, ItemOwner, UniqueItemOrigin } from "@/types/world-item";
+import type { ItemDungeonChoice, ItemLibrary, ItemOwner, UniqueItemOrigin, WorldMagicItem } from "@/types/world-item";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
+import { generateJapaneseItemName } from "./japanese-names";
+import { itemOrigin, synchronizeUniqueItemBonus } from "./unique-item-bonuses";
 
 export interface TreasureItemSeed {
   id: string;
@@ -104,7 +104,8 @@ export function synchronizeItemLibrary(
   resolveOrigin: (item: WorldMagicItem) => UniqueItemOrigin = item => itemOrigin(world, item)
 ): boolean {
   let changed = !world.itemLibrary;
-  const library: ItemLibrary = (world.itemLibrary ||= { version: 1, items: [], deletedIds: [] });
+  world.itemLibrary ||= { version: 1, items: [], deletedIds: [] };
+  const library: ItemLibrary = world.itemLibrary;
   const ids = new Set([...library.items.map(item => item.id), ...library.deletedIds]);
   const add = (id: string, create: () => WorldMagicItem) => {
     if (ids.has(id)) return;

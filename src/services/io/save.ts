@@ -1,9 +1,9 @@
 // Save the whole .map project to storage, machine or cloud
 
 import { removeLegacyDivisions } from "@/generators/administration-policy";
-import { clearMapIconGroups } from "@/renderers/map-icon-groups";
 import { clearAnchoredMapObjects } from "@/renderers/anchored-map-objects";
 import { restoreIndividualMapIcons } from "@/renderers/individual-map-icons";
+import { clearMapIconGroups } from "@/renderers/map-icon-groups";
 import { restoreResourceIconSpacing } from "@/renderers/resource-icon-spacing";
 import { Services } from "@/services";
 import { ensureEl, link, parseError, rn } from "@/utils";

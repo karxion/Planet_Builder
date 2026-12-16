@@ -1,5 +1,5 @@
-import { geographyFromTerrain, itemOrigin } from "@/generators/unique-item-bonuses";
 import { inferCountryArchetype } from "@/generators/npc-progression";
+import { geographyFromTerrain, itemOrigin } from "@/generators/unique-item-bonuses";
 import type { CampaignWorld } from "@/types/campaign-world";
 import type { UniqueItemOrigin, WorldMagicItem } from "@/types/world-item";
 

@@ -1,14 +1,14 @@
 import Alea from "alea";
-import { seabedGlyph } from "./seabed-glyphs";
 import {
-  SEABED_RELIEF_IDS,
   depthBand,
+  SEABED_RELIEF_IDS,
   seabedReliefDetails,
   seabedReliefId,
   seabedReliefName
 } from "@/data/seabed-relief";
 import type { UnderwaterMap } from "@/types/underwater";
 import type { SpaceSite } from "@/types/world-spaces";
+import { seabedGlyph } from "./seabed-glyphs";
 
 const NS = "http://www.w3.org/2000/svg";
 const svg = (tag: string, attrs: Record<string, string | number>, text?: string) => {

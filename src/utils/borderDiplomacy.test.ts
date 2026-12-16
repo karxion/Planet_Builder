@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { borderRelation, vassalState } from "@/data/border-diplomacy";
-import { setBorderRelation, sharedBorderAnchors } from "@/utils/borderDiplomacy";
 import type { BorderGeometry, BorderRelation, DiplomaticState } from "@/types/border-diplomacy";
+import { setBorderRelation, sharedBorderAnchors } from "@/utils/borderDiplomacy";
 
 const states = (): DiplomaticState[] => [
   { i: 0, name: "중립", diplomacy: [] },
@@ -9,7 +9,7 @@ const states = (): DiplomaticState[] => [
   { i: 2, name: "푸른 공국", diplomacy: ["x", "Rival", "x", "Neutral"] },
   { i: 3, name: "별빛 제국", diplomacy: ["x", "Neutral", "Neutral", "x"] }
 ];
-export const borderFixture = (): BorderGeometry => ({
+const borderFixture = (): BorderGeometry => ({
   cells: { h: new Uint8Array([30, 40]), state: new Uint16Array([1, 2]) },
   vertices: {
     p: [
@@ -106,20 +106,16 @@ describe("Shared border diplomacy", () => {
     values[2].diplomacy![1] = "Enemy";
     expect(borderRelation(values[1], values[2])).toBe("war");
   });
-  it.each([
-    "war",
-    "hostile",
-    "neutral",
-    "friendly",
-    "alliance",
-    "blood"
-  ] as BorderRelation[])("saves %s symmetrically and survives JSON round-trip", kind => {
-    const values = states();
-    expect(setBorderRelation(values, 1, 2, kind)).toBe(true);
-    const restored: DiplomaticState[] = JSON.parse(JSON.stringify(values));
-    expect(restored[1].diplomacy![2]).toBe(restored[2].diplomacy![1]);
-    expect(borderRelation(restored[1], restored[2])).toBe(kind);
-  });
+  it.each(["war", "hostile", "neutral", "friendly", "alliance", "blood"] as BorderRelation[])(
+    "saves %s symmetrically and survives JSON round-trip",
+    kind => {
+      const values = states();
+      expect(setBorderRelation(values, 1, 2, kind)).toBe(true);
+      const restored: DiplomaticState[] = JSON.parse(JSON.stringify(values));
+      expect(restored[1].diplomacy![2]).toBe(restored[2].diplomacy![1]);
+      expect(borderRelation(restored[1], restored[2])).toBe(kind);
+    }
+  );
   it("preserves vassal direction and detaches an old overlord", () => {
     const values = states();
     expect(setBorderRelation(values, 1, 3, "vassal", 1)).toBe(true);

@@ -1,12 +1,12 @@
 import type { Selection } from "d3";
 import { select } from "d3";
-import { connectVertices, ensureEl, getBase64, getCoordinates, getGridPolygon, rn, unique } from "@/utils";
-import { clearMapIconGroups } from "@/renderers/map-icon-groups";
 import { clearAnchoredMapObjects } from "@/renderers/anchored-map-objects";
-import { restoreIndividualMapIcons } from "@/renderers/individual-map-icons";
-import { restoreResourceIconSpacing } from "@/renderers/resource-icon-spacing";
-import { inlineDiplomacyAssets } from "./diplomacy-assets";
 import { scaleBorderTokens } from "@/renderers/border-diplomacy";
+import { restoreIndividualMapIcons } from "@/renderers/individual-map-icons";
+import { clearMapIconGroups } from "@/renderers/map-icon-groups";
+import { restoreResourceIconSpacing } from "@/renderers/resource-icon-spacing";
+import { connectVertices, ensureEl, getBase64, getCoordinates, getGridPolygon, rn, unique } from "@/utils";
+import { inlineDiplomacyAssets } from "./diplomacy-assets";
 
 type MapSelection = Selection<SVGSVGElement, unknown, null, undefined>;
 
@@ -294,8 +294,12 @@ async function getMapURL(type: string, options: GetMapURLOptions = {}): Promise<
   if (type === "svg") removeUnusedElements(clone);
   if (customization && type === "mesh") updateMeshCells(clone);
   inlineStyle(clone);
-  try { await inlineDiplomacyAssets(cloneEl); }
-  catch (error) { exportHost.remove(); throw error; }
+  try {
+    await inlineDiplomacyAssets(cloneEl);
+  } catch (error) {
+    exportHost.remove();
+    throw error;
+  }
 
   // remove unused filters
   const filters = cloneEl.querySelectorAll("filter");

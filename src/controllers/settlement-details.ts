@@ -1,13 +1,13 @@
-import { inlineSceneImages, scenePng, sceneAssetUrl, SCENE_ASSET_IDS } from "@/renderers/scene-assets";
-import { battleMapControls } from "./battle-map-settings";
-import { battlePreset, battleTravel, isBattleMapSettings } from "@/data/battle-map";
 import { Campaign } from "@/controllers/campaign-world";
+import { battlePreset, battleTravel, isBattleMapSettings } from "@/data/battle-map";
 import type { Burg } from "@/generators/burgs-generator";
 import { generateSettlementHistory, generateSettlementMap } from "@/generators/settlement-map";
 import { npcLevelLabel } from "@/renderers/npc-level-label";
+import { inlineSceneImages, SCENE_ASSET_IDS, sceneAssetUrl, scenePng } from "@/renderers/scene-assets";
 import { renderSettlementMap, settlementImagePrompt } from "@/renderers/settlement-map";
 import { t } from "@/services/ui-language";
 import type { SettlementMap, SettlementRecord } from "@/types/settlement-map";
+import { battleMapControls } from "./battle-map-settings";
 
 const element = <K extends keyof HTMLElementTagNameMap>(tag: K, text = "") => {
   const node = document.createElement(tag);

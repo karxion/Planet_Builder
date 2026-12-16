@@ -27,8 +27,11 @@ export function createContentSanitizer(host: WindowLike) {
   purifier.addHook("uponSanitizeAttribute", (node, attribute) => {
     // Preserve only the ocean contour configuration, never arbitrary custom attributes.
     if (attribute.attrName === "layers") {
-      attribute.keepAttr = node.namespaceURI === SVG_NS && node.localName === "g" &&
-        node.getAttribute("id") === "oceanLayers" && /^(?:none|random|-[1-9](?:,-[1-9])*)$/.test(attribute.attrValue);
+      attribute.keepAttr =
+        node.namespaceURI === SVG_NS &&
+        node.localName === "g" &&
+        node.getAttribute("id") === "oceanLayers" &&
+        /^(?:none|random|-[1-9](?:,-[1-9])*)$/.test(attribute.attrValue);
       return;
     }
     if (node.namespaceURI !== SVG_NS || node.localName !== "use") return;
@@ -73,7 +76,8 @@ export function createContentSanitizer(host: WindowLike) {
         typeof note.id !== "string" ||
         typeof note.name !== "string" ||
         typeof note.legend !== "string" ||
-        !note.id.trim() || ids.has(note.id)
+        !note.id.trim() ||
+        ids.has(note.id)
       ) {
         throw new Error("Invalid map notes");
       }

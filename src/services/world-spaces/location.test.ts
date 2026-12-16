@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
-import { generateUnderwater } from "@/generators/underwater";
 import { generateUnderground } from "@/generators/underground";
+import { generateUnderwater } from "@/generators/underwater";
 import { setUiLanguage } from "@/services/ui-language";
-import { emptyWorldSpaces } from "./model";
 import { spaceLocation } from "./location";
+import { emptyWorldSpaces } from "./model";
 
 afterEach(() => setUiLanguage("ko"));
 const surface = { columns: 32, rows: 24, heights: Array.from({ length: 768 }, (_, i) => (i % 32 < 9 ? 50 : 8)) };

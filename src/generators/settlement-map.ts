@@ -1,7 +1,7 @@
 import Alea from "alea";
-import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
 import { Delaunay } from "d3";
 import type { SettlementMap, SettlementMapInput } from "@/types/settlement-map";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
 
 export function generateSettlementMap(input: SettlementMapInput): SettlementMap {
   const random = Alea(`${input.seed}:settlement-map-v1`);

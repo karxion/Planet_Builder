@@ -78,23 +78,22 @@ describe("Official magic item references", () => {
     expect(MAGIC_ITEM_REFERENCES.some(item => item.edition === "2024" && item.name === "Mysterious Deck")).toBe(true);
   });
 
-  it.each([
-    "mixed",
-    "2014",
-    "2024"
-  ] as ItemReferenceEdition[])("generates reproducibly without crossing rarity or edition boundaries (%s)", edition => {
-    const random = Math.random;
-    for (const rarity of ["rare", "veryRare", "legendary"] as ItemRarity[]) {
-      expect(eligibleItemReferences(rarity, edition).length).toBeGreaterThan(10);
-      for (let i = 0; i < 100; i++) {
-        const option = chooseItemReference(String(i), "item", rarity, edition, "arcane");
-        expect(chooseItemReference(String(i), "item", rarity, edition, "arcane")).toEqual(option);
-        expect(option.rarity).toBe(rarity);
-        if (edition !== "mixed") expect(option.reference.edition).toBe(edition);
+  it.each(["mixed", "2014", "2024"] as ItemReferenceEdition[])(
+    "generates reproducibly without crossing rarity or edition boundaries (%s)",
+    edition => {
+      const random = Math.random;
+      for (const rarity of ["rare", "veryRare", "legendary"] as ItemRarity[]) {
+        expect(eligibleItemReferences(rarity, edition).length).toBeGreaterThan(10);
+        for (let i = 0; i < 100; i++) {
+          const option = chooseItemReference(String(i), "item", rarity, edition, "arcane");
+          expect(chooseItemReference(String(i), "item", rarity, edition, "arcane")).toEqual(option);
+          expect(option.rarity).toBe(rarity);
+          if (edition !== "mixed") expect(option.reference.edition).toBe(edition);
+        }
       }
+      expect(Math.random).toBe(random);
     }
-    expect(Math.random).toBe(random);
-  });
+  );
 
   it("weights national character while retaining both editions in mixed mode", () => {
     let militaryWeapons = 0;

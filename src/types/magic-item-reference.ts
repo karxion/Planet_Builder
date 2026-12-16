@@ -1,15 +1,7 @@
 export type ItemReferenceEdition = "2014" | "2024" | "mixed";
 export type MagicItemRarity = "common" | "uncommon" | "rare" | "veryRare" | "legendary" | "artifact";
 export type MagicItemCategory =
-  | "armor"
-  | "weapon"
-  | "potion"
-  | "ring"
-  | "rod"
-  | "staff"
-  | "wand"
-  | "scroll"
-  | "wondrous";
+  "armor" | "weapon" | "potion" | "ring" | "rod" | "staff" | "wand" | "scroll" | "wondrous";
 
 export interface MagicItemReference {
   id: string;

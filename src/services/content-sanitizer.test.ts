@@ -16,7 +16,8 @@ beforeEach(() => {
 
 describe("imported map SVG", () => {
   it.each(["none", "random", "-6,-3,-1", "-9,-8,-7,-6,-5,-4,-3,-2,-1"])(
-    "preserves ocean layers %s through FPB/map import", layers => {
+    "preserves ocean layers %s through FPB/map import",
+    layers => {
       const map = sanitizer.sanitizeMapSvg(`<svg id="map"><g id="oceanLayers" layers="${layers}"/></svg>`);
       expect(map.querySelector("#oceanLayers")?.getAttribute("layers")).toBe(layers);
     }
@@ -47,20 +48,18 @@ describe("imported map SVG", () => {
     expect(map.querySelector("#land")?.getAttribute("d")).toBe("M0 0L10 10");
   });
 
-  it.each([
-    "javascript:alert(1)",
-    "https://example.test/icon.svg#x",
-    "//example.test/x",
-    "data:image/svg+xml,<svg/>"
-  ])("does not permit a use element to load %s", href => {
-    const map = sanitizer.sanitizeMapSvg(
-      `<svg id="map" xmlns:xlink="${XLINK_NS}"><use href="${href}" xlink:href="${href}"/></svg>`
-    );
-    const use = map.querySelector("use");
-    expect(use).not.toBeNull();
-    expect(use?.hasAttribute("href")).toBe(false);
-    expect(use?.hasAttributeNS(XLINK_NS, "href")).toBe(false);
-  });
+  it.each(["javascript:alert(1)", "https://example.test/icon.svg#x", "//example.test/x", "data:image/svg+xml,<svg/>"])(
+    "does not permit a use element to load %s",
+    href => {
+      const map = sanitizer.sanitizeMapSvg(
+        `<svg id="map" xmlns:xlink="${XLINK_NS}"><use href="${href}" xlink:href="${href}"/></svg>`
+      );
+      const use = map.querySelector("use");
+      expect(use).not.toBeNull();
+      expect(use?.hasAttribute("href")).toBe(false);
+      expect(use?.hasAttributeNS(XLINK_NS, "href")).toBe(false);
+    }
+  );
 
   it("preserves local references, labels, filters, raster tokens and inline map styles", () => {
     const map = sanitizer.sanitizeMapSvg(`<svg id="map" viewBox="0 0 960 480" xmlns:xlink="${XLINK_NS}">
@@ -92,12 +91,10 @@ describe("imported map SVG", () => {
     expect(map.querySelectorAll("filter").length).toBe(source.querySelectorAll("filter").length);
   });
 
-  it.each([
-    "<div id=map>not SVG</div>",
-    "<svg id=other></svg>",
-    "<svg id=map></svg><svg></svg>"
-  ])("rejects malformed or multiple map roots: %s", markup =>
-    expect(() => sanitizer.sanitizeMapSvg(markup)).toThrow("Invalid map SVG"));
+  it.each(["<div id=map>not SVG</div>", "<svg id=other></svg>", "<svg id=map></svg><svg></svg>"])(
+    "rejects malformed or multiple map roots: %s",
+    markup => expect(() => sanitizer.sanitizeMapSvg(markup)).toThrow("Invalid map SVG")
+  );
 });
 
 describe("custom resource definitions", () => {
@@ -142,14 +139,10 @@ describe("map notes", () => {
     expect(input[0].legend).toContain("onclick");
   });
 
-  it.each([
-    null,
-    {},
-    [null],
-    [{ id: 1, name: "name", legend: "text" }],
-    [{ id: "x", name: "name" }]
-  ])("rejects malformed note data: %j", value =>
-    expect(() => sanitizer.sanitizeImportedNotes(value)).toThrow("Invalid map notes"));
+  it.each([null, {}, [null], [{ id: 1, name: "name", legend: "text" }], [{ id: "x", name: "name" }]])(
+    "rejects malformed note data: %j",
+    value => expect(() => sanitizer.sanitizeImportedNotes(value)).toThrow("Invalid map notes")
+  );
 
   it("isolates note IDs that could clobber application properties", () => {
     expect(sanitizer.sanitizeNoteHtml('<p id="fpb-shell">본문</p>')).toContain('id="user-content-fpb-shell"');

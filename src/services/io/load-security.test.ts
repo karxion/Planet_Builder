@@ -33,23 +33,22 @@ describe("map import security boundary", () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it.each([
-    "map root",
-    "definitions",
-    "notes"
-  ])("rejects invalid %s before replacing the current map", async invalid => {
-    const { Load } = await import("./load");
-    const rows = Array<string>(46).fill("");
-    rows[0] = "1.135.0|test";
-    rows[4] = invalid === "notes" ? "null" : "[]";
-    rows[5] = invalid === "map root" ? '<svg id="map"></svg><svg></svg>' : '<svg id="map"></svg>';
-    rows[45] = invalid === "definitions" ? '</svg><svg id="injected"></svg>' : "";
-    const bytes = new TextEncoder().encode(rows.join("\r\n"));
-    const file = { arrayBuffer: async () => bytes.buffer } as Blob;
-    await expect(Load.loadMap(file)).rejects.toThrow("Map loading failed");
-    expect(removeMap).not.toHaveBeenCalled();
-    expect(document.querySelector("#map")).toBe(original);
-    expect(notes).toBe(originalNotes);
-    expect(document.querySelector("#injected")).toBeNull();
-  });
+  it.each(["map root", "definitions", "notes"])(
+    "rejects invalid %s before replacing the current map",
+    async invalid => {
+      const { Load } = await import("./load");
+      const rows = Array<string>(46).fill("");
+      rows[0] = "1.135.0|test";
+      rows[4] = invalid === "notes" ? "null" : "[]";
+      rows[5] = invalid === "map root" ? '<svg id="map"></svg><svg></svg>' : '<svg id="map"></svg>';
+      rows[45] = invalid === "definitions" ? '</svg><svg id="injected"></svg>' : "";
+      const bytes = new TextEncoder().encode(rows.join("\r\n"));
+      const file = { arrayBuffer: async () => bytes.buffer } as Blob;
+      await expect(Load.loadMap(file)).rejects.toThrow("Map loading failed");
+      expect(removeMap).not.toHaveBeenCalled();
+      expect(document.querySelector("#map")).toBe(original);
+      expect(notes).toBe(originalNotes);
+      expect(document.querySelector("#injected")).toBeNull();
+    }
+  );
 });

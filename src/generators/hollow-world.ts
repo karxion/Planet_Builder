@@ -1,11 +1,11 @@
 import Alea from "alea";
-import { getGenerationLanguage } from "@/services/generation-language";
-import { spaceCityName, synchronizeSpaceContent } from "./space-content";
-import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
 import { HOLLOW_REFERENCE_DEPTH } from "@/data/underground";
+import { getGenerationLanguage } from "@/services/generation-language";
 import type { UndergroundCell } from "@/types/underground";
 import type { SpaceSite, SpaceSiteKind, WorldSpacesData } from "@/types/world-spaces";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
 import { inverseSurface, undergroundRoute } from "./inverse-surface";
+import { spaceCityName, synchronizeSpaceContent } from "./space-content";
 import type { UndergroundEntrance, UndergroundOptions } from "./underground";
 import { prepareUndergroundWorld } from "./underground-world-data";
 

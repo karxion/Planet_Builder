@@ -1,24 +1,25 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
 import ts from "typescript";
-import markerGeneratorSource from "./markers-generator.ts?raw";
-import { ALIGNMENT_TENETS, DEITY_NAMES, FAITH_MOTIFS, TREASURE_EPITHETS, TREASURE_MOTIFS } from "@/data/realm-heritage";
-import { NPC_CLASSES, NPC_RANKS, NPC_PROFESSIONS, MAJOR_NPC_GOALS } from "@/data/npc-progression";
-import { TREASURE_FORMS, MAGIC_ITEM_CATEGORIES } from "@/data/magic-item-references";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ADVENTURE_MONSTERS, ADVENTURE_THEMES } from "@/data/adventure-sites";
-import { SEA_PEOPLES } from "@/data/underwater";
+import { isCampaignWorld } from "@/data/campaign-validation";
+import { MAGIC_ITEM_CATEGORIES, TREASURE_FORMS } from "@/data/magic-item-references";
 import { generatedMarkerNote } from "@/data/marker-localization";
+import { MAJOR_NPC_GOALS, NPC_CLASSES, NPC_PROFESSIONS, NPC_RANKS } from "@/data/npc-progression";
+import { ALIGNMENT_TENETS, DEITY_NAMES, FAITH_MOTIFS, TREASURE_EPITHETS, TREASURE_MOTIFS } from "@/data/realm-heritage";
+import { SEA_PEOPLES } from "@/data/underwater";
 import { getGenerationLanguage, setGenerationLanguage } from "@/services/generation-language";
 import { setUiLanguage } from "@/services/ui-language";
 import { emptyWorldSpaces, isWorldSpaces } from "@/services/world-spaces/model";
-import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
-import { createCampaign, regenerateCampaignNpcs, type AdministrativeSnapshot } from "./campaign-generator";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
+import { type AdministrativeSnapshot, createCampaign, regenerateCampaignNpcs } from "./campaign-generator";
+import markerGeneratorSource from "./markers-generator.ts?raw";
 import { synchronizeHeritage } from "./realm-heritage";
-import { createWorldItem } from "./world-items";
 import { generateSettlementHistory } from "./settlement-map";
 import { generateUnderground } from "./underground";
 import { generateUnderwater } from "./underwater";
-import { isCampaignWorld } from "@/data/campaign-validation";
+import { createWorldItem } from "./world-items";
 
 const snapshot: AdministrativeSnapshot = {
   states: [{ id: 1, name: "Silver Kingdom", government: "Monarchy", x: 10, y: 10, geography: "forest" }],
@@ -156,23 +157,23 @@ describe("Generated world data language", () => {
     );
     expect(gf("{name}의 보물", "Treasure of {name}", { name: "내 이름" })).toBe("Treasure of 내 이름");
   });
-  it.each([
-    "tunnels",
-    "hollow"
-  ] as const)("localizes fresh %s worlds without changing geometry or overwriting manual sites", mode => {
-    const ko = generateUnderground(emptyWorldSpaces(), { seed: "language", chambers: 12, mode, surface });
-    setGenerationLanguage("en");
-    const en = generateUnderground(emptyWorldSpaces(), { seed: "language", chambers: 12, mode, surface });
-    expect(humanFields(en).filter(value => /[가-힣]/.test(value))).toEqual([]);
-    expect(en.underground).toEqual(ko.underground);
-    expect(isWorldSpaces(en)).toBe(true);
-    const kept = ko.sites.find(site => site.kind === "city")!;
-    kept.edited = true;
-    kept.name = "직접 쓴 거주지";
-    const regenerated = generateUnderground(ko, { seed: "language2", chambers: 12, mode, surface });
-    expect(regenerated.sites.find(site => site.id === kept.id)).toEqual(kept);
-    expect(regenerated.factions.every(faction => !/[가-힣]/.test(faction.name + faction.notes))).toBe(true);
-  });
+  it.each(["tunnels", "hollow"] as const)(
+    "localizes fresh %s worlds without changing geometry or overwriting manual sites",
+    mode => {
+      const ko = generateUnderground(emptyWorldSpaces(), { seed: "language", chambers: 12, mode, surface });
+      setGenerationLanguage("en");
+      const en = generateUnderground(emptyWorldSpaces(), { seed: "language", chambers: 12, mode, surface });
+      expect(humanFields(en).filter(value => /[가-힣]/.test(value))).toEqual([]);
+      expect(en.underground).toEqual(ko.underground);
+      expect(isWorldSpaces(en)).toBe(true);
+      const kept = ko.sites.find(site => site.kind === "city")!;
+      kept.edited = true;
+      kept.name = "직접 쓴 거주지";
+      const regenerated = generateUnderground(ko, { seed: "language2", chambers: 12, mode, surface });
+      expect(regenerated.sites.find(site => site.id === kept.id)).toEqual(kept);
+      expect(regenerated.factions.every(faction => !/[가-힣]/.test(faction.name + faction.notes))).toBe(true);
+    }
+  );
   it("localizes newly added polar hollow-world gateways", () => {
     const options = {
       seed: "polar-language",
@@ -227,7 +228,7 @@ describe("Generated world data language", () => {
     vi.stubGlobal("nameBases", names.getNameBases());
     expect(names.getDefault()).toMatch(/^[가-힣]+$/);
     setGenerationLanguage("en");
-    expect(names.getDefault()).toMatch(/^[A-Za-z '\-]+$/);
+    expect(names.getDefault()).toMatch(/^[A-Za-z '-]+$/);
     expect(names.getCulture(0)).not.toMatch(/[가-힣]/);
     setGenerationLanguage("ko");
     expect(names.getBase(1)).toMatch(/^[가-힣]+$/);

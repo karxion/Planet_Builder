@@ -1,4 +1,5 @@
-import { openSpaceContent } from "./space-content";
+import { isDungeonLocation } from "@/data/dungeon-locations";
+import { markerSpace } from "@/data/dungeon-spaces";
 import {
   ALL_REFERENCE_OPTIONS,
   MAGIC_ITEM_BY_ID,
@@ -6,33 +7,32 @@ import {
   optionKey,
   referenceSourceUrl
 } from "@/data/magic-item-references";
-import { isDungeonLocation } from "@/data/dungeon-locations";
-import { markerSpace } from "@/data/dungeon-spaces";
-import { isWorldMagicItem } from "@/data/world-item-validation";
 import {
-  UNIQUE_ITEM_POLICY,
-  UNIQUE_ITEM_LIMITS,
-  UNIQUE_ITEM_EQUIPMENT,
   UNIQUE_ITEM_CONSUMABLE,
+  UNIQUE_ITEM_EQUIPMENT,
+  UNIQUE_ITEM_LIMITS,
+  UNIQUE_ITEM_POLICY,
   uniqueItemBonusLines
 } from "@/data/unique-item-bonuses";
+import { isWorldMagicItem } from "@/data/world-item-validation";
 import { createUniqueItemBonus } from "@/generators/unique-item-bonuses";
 import {
   createWorldItem,
+  ITEM_RARITY_LABELS,
   itemImagePrompt,
   itemOwnerLabel,
-  ITEM_RARITY_LABELS,
   synchronizeItemLibrary,
   type TreasureItemSeed
 } from "@/generators/world-items";
-import { t } from "@/services/ui-language";
-import { generatedTemplate as gf } from "@/utils/generation-text";
 import { EditorDrafts } from "@/services/editor-drafts";
+import { t } from "@/services/ui-language";
 import type { CampaignWorld } from "@/types/campaign-world";
 import type { ItemDungeonChoice, WorldMagicItem } from "@/types/world-item";
+import { generatedTemplate as gf } from "@/utils/generation-text";
 import { Campaign } from "./campaign-world";
 import { mountImageHandoff } from "./image-handoff";
 import { mapItemOrigin } from "./item-origin";
+import { openSpaceContent } from "./space-content";
 
 let dialog: HTMLDialogElement;
 let world: CampaignWorld;

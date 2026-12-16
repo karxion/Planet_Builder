@@ -9,12 +9,13 @@ const root = process.env.FPB_TRANSPORT_TEST_ROOT || resolve(dirname(fileURLToPat
 const styles = resolve(root, "public/styles");
 
 describe("bundled transport presets", () => {
-  it.each(
-    readdirSync(styles).filter(file => file.endsWith(".json"))
-  )("keeps the water and road hierarchy in %s", file => {
-    const preset = JSON.parse(readFileSync(resolve(styles, file), "utf8"));
-    for (const [selector, attributes] of Object.entries(getMapTransportStyle(file.slice(0, -5)))) {
-      expect(preset[selector]).toMatchObject(attributes);
+  it.each(readdirSync(styles).filter(file => file.endsWith(".json")))(
+    "keeps the water and road hierarchy in %s",
+    file => {
+      const preset = JSON.parse(readFileSync(resolve(styles, file), "utf8"));
+      for (const [selector, attributes] of Object.entries(getMapTransportStyle(file.slice(0, -5)))) {
+        expect(preset[selector]).toMatchObject(attributes);
+      }
     }
-  });
+  );
 });

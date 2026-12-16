@@ -1,5 +1,5 @@
 import Alea from "alea";
-import { UNIQUE_EFFECT_COUNTS, UNIQUE_EFFECTS, type ItemHistory } from "@/data/unique-item-effects";
+import { type ItemHistory, UNIQUE_EFFECT_COUNTS, UNIQUE_EFFECTS } from "@/data/unique-item-effects";
 import type { CampaignWorld } from "@/types/campaign-world";
 import type {
   ContextualUniqueItemBonus,

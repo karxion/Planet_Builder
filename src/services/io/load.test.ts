@@ -51,10 +51,18 @@ describe("promise-based map loading", () => {
     const cancel = vi.fn();
     const chunk = new Uint8Array(1);
     Object.defineProperty(chunk, "byteLength", { value: MAX_IMPORT_BYTES + 1 });
-    vi.stubGlobal("DecompressionStream", class {
-      readable = new ReadableStream({ start(controller) { controller.enqueue(chunk); }, cancel });
-      writable = new WritableStream();
-    });
+    vi.stubGlobal(
+      "DecompressionStream",
+      class {
+        readable = new ReadableStream({
+          start(controller) {
+            controller.enqueue(chunk);
+          },
+          cancel
+        });
+        writable = new WritableStream();
+      }
+    );
     const { Load } = await import("./load");
     await expect(Load.loadMap(new Blob([new Uint8Array([0x1f, 0x8b, 0])]))).rejects.toThrow("Invalid map file");
     expect(cancel).toHaveBeenCalledOnce();

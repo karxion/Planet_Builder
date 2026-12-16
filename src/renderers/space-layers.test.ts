@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, it } from "vitest";
+
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { generateUnderwater } from "@/generators/underwater";
-import { generateUnderground } from "@/generators/underground";
-import { emptyWorldSpaces } from "@/services/world-spaces/model";
+import { beforeEach, describe, expect, it } from "vitest";
 import { undergroundIndex } from "@/data/underground";
+import { generateUnderground } from "@/generators/underground";
+import { generateUnderwater } from "@/generators/underwater";
+import { emptyWorldSpaces } from "@/services/world-spaces/model";
 import { drawWorldSpaces } from "./world-spaces";
 
 const labels = { surface: "Surface", underwater: "Sea", underground: "Inner world" };

@@ -1,8 +1,8 @@
 import Alea from "alea";
 import { SEA_PEOPLES, SEABED_GEOLOGY_VERSION } from "@/data/underwater";
-import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
 import type { UnderwaterMap } from "@/types/underwater";
 import type { SpaceSite, WorldSpacesData } from "@/types/world-spaces";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
 
 import { generateSeabed, type SeaSurface } from "./seabed";
 import { protectSpaceContent, spaceCityName, synchronizeSpaceContent } from "./space-content";

@@ -1,9 +1,9 @@
 import { scenePngSize } from "@/data/battle-map";
 import { DUNGEON_ASSET_BY_ID, dungeonAssetUrl } from "@/data/dungeon-assets";
 import manifest from "@/data/scene-image-manifest.json";
+import { SEABED_RELIEF_IDS, type SeabedReliefId, seabedReliefUrl } from "@/data/seabed-relief";
 import type { DungeonAssetId } from "@/types/dungeon-v2";
 import { SUBSURFACE_ASSET_IDS, type SubsurfaceAssetId, subsurfaceAssetUrl } from "./subsurface-assets";
-import { SEABED_RELIEF_IDS, type SeabedReliefId, seabedReliefUrl } from "@/data/seabed-relief";
 
 export type SceneAssetView = "overview" | "battle";
 export type SceneAssetId = "house" | "keep" | "wall" | "gate" | "well" | "barn" | "paving" | "tree";
