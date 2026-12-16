@@ -1,9 +1,9 @@
 import Alea from "alea";
-import { getGenerationLanguage } from "@/services/generation-language";
-import { generateJapanesePersonName } from "./japanese-names";
-import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
 import { MAJOR_NPC_GOALS } from "@/data/npc-progression";
+import { getGenerationLanguage } from "@/services/generation-language";
 import type { AdministrativeUnit, CampaignWorld, NpcTemplateId, WorldNpc } from "@/types/campaign-world";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
+import { generateJapanesePersonName } from "./japanese-names";
 import {
   buildNpcContexts,
   generateCommonerCr,

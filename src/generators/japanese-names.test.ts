@@ -1,22 +1,22 @@
 // @vitest-environment jsdom
 import Alea from "alea";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { ADVENTURE_THEMES } from "@/data/adventure-sites";
+import { TREASURE_FORMS } from "@/data/magic-item-references";
+import { generatedMarkerNote } from "@/data/marker-localization";
+import { DEITY_NAMES, FAITH_MOTIFS, TREASURE_EPITHETS } from "@/data/realm-heritage";
 import { setGenerationLanguage } from "@/services/generation-language";
 import { emptyWorldSpaces, isWorldSpaces, WorldSpaceStore } from "@/services/world-spaces/model";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
 import { getAdjective } from "@/utils/languageUtils";
-import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
-import { generatedMarkerNote } from "@/data/marker-localization";
-import { ADVENTURE_THEMES } from "@/data/adventure-sites";
-import { DEITY_NAMES, FAITH_MOTIFS, TREASURE_EPITHETS } from "@/data/realm-heritage";
-import { TREASURE_FORMS } from "@/data/magic-item-references";
+import { type AdministrativeSnapshot, createCampaign, regenerateCampaignNpcs } from "./campaign-generator";
 import { generateJapaneseName, generateJapanesePersonName } from "./japanese-names";
-import { generateRealmName, isDefaultRealmName } from "./realm-name";
-import { createCampaign, regenerateCampaignNpcs, type AdministrativeSnapshot } from "./campaign-generator";
 import { synchronizeHeritage } from "./realm-heritage";
-import { createWorldItem, synchronizeItemLibrary } from "./world-items";
-import { generateUnderwater } from "./underwater";
-import { generateUnderground } from "./underground";
+import { generateRealmName, isDefaultRealmName } from "./realm-name";
 import { synchronizeSpaceContent } from "./space-content";
+import { generateUnderground } from "./underground";
+import { generateUnderwater } from "./underwater";
+import { createWorldItem, synchronizeItemLibrary } from "./world-items";
 
 const snapshot: AdministrativeSnapshot = {
   states: [{ id: 1, name: "アルディア王国", government: "Monarchy", x: 10, y: 10 }],
@@ -112,32 +112,31 @@ describe("Japanese proper-name generation", () => {
       enItem.category
     ]);
   });
-  it.each([
-    "underwater",
-    "tunnels",
-    "hollow"
-  ] as const)("generates Japanese %s city, resident, faction and item names with identical terrain", mode => {
-    const generate = () =>
-      mode === "underwater"
-        ? generateUnderwater(emptyWorldSpaces(), "ja-space", surface)
-        : generateUnderground(emptyWorldSpaces(), { seed: "ja-space", chambers: 12, mode, surface });
-    setGenerationLanguage("en");
-    const en = generate();
-    setGenerationLanguage("ja");
-    const ja = generate();
-    japanese([
-      ...ja.sites.map(s => s.name),
-      ...ja.factions.map(f => f.name),
-      ...ja.links.map(l => l.name),
-      ...ja.content!.npcs.map(n => n.name),
-      ...ja.content!.items.map(i => i.name)
-    ]);
-    expect(ja.underwater ?? ja.underground).toEqual(en.underwater ?? en.underground);
-    expect(ja.content!.items.map(i => [i.id, i.rarity, i.effects.length])).toEqual(
-      en.content!.items.map(i => [i.id, i.rarity, i.effects.length])
-    );
-    expect(isWorldSpaces(ja)).toBe(true);
-  });
+  it.each(["underwater", "tunnels", "hollow"] as const)(
+    "generates Japanese %s city, resident, faction and item names with identical terrain",
+    mode => {
+      const generate = () =>
+        mode === "underwater"
+          ? generateUnderwater(emptyWorldSpaces(), "ja-space", surface)
+          : generateUnderground(emptyWorldSpaces(), { seed: "ja-space", chambers: 12, mode, surface });
+      setGenerationLanguage("en");
+      const en = generate();
+      setGenerationLanguage("ja");
+      const ja = generate();
+      japanese([
+        ...ja.sites.map(s => s.name),
+        ...ja.factions.map(f => f.name),
+        ...ja.links.map(l => l.name),
+        ...ja.content!.npcs.map(n => n.name),
+        ...ja.content!.items.map(i => i.name)
+      ]);
+      expect(ja.underwater ?? ja.underground).toEqual(en.underwater ?? en.underground);
+      expect(ja.content!.items.map(i => [i.id, i.rarity, i.effects.length])).toEqual(
+        en.content!.items.map(i => [i.id, i.rarity, i.effects.length])
+      );
+      expect(isWorldSpaces(ja)).toBe(true);
+    }
+  );
   it("retains existing and edited identities when loading, synchronizing and changing language", () => {
     setGenerationLanguage("en");
     const world = createCampaign(snapshot, "preserve");

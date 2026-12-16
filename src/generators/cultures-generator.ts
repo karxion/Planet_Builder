@@ -1,6 +1,6 @@
 import { max, quadtree, range } from "d3";
-import { ADMINISTRATIVE_ONLY, clearCultures } from "./administration-policy";
 import { abbreviate, biased, ensureEl, getColors, getRandomColor, minmax, P, rand, rn, rw } from "../utils";
+import { ADMINISTRATIVE_ONLY, clearCultures } from "./administration-policy";
 
 declare global {
   var Cultures: CulturesModule;

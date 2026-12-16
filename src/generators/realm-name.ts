@@ -1,6 +1,6 @@
 import Alea from "alea";
+import { type GenerationLanguage, getGenerationLanguage } from "@/services/generation-language";
 import { generateJapaneseName } from "./japanese-names";
-import { getGenerationLanguage, type GenerationLanguage } from "@/services/generation-language";
 
 const parts = [
   [

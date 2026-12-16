@@ -83,13 +83,12 @@ describe("PlanetProject validation", () => {
     }
   });
 
-  it.each([
-    {},
-    { px: 1, py: 2, pz: 3 },
-    { px: 1, py: 2, pz: 3, tx: 0, ty: 0, tz: 0 }
-  ])("accepts v1 empty and position-only cameras %j", camera => {
-    expect(isPlanetProject(withField("view.camera", camera))).toBe(true);
-  });
+  it.each([{}, { px: 1, py: 2, pz: 3 }, { px: 1, py: 2, pz: 3, tx: 0, ty: 0, tz: 0 }])(
+    "accepts v1 empty and position-only cameras %j",
+    camera => {
+      expect(isPlanetProject(withField("view.camera", camera))).toBe(true);
+    }
+  );
 
   const createCampaignProject = () => ({
     ...createProject(),
@@ -117,17 +116,14 @@ describe("PlanetProject validation", () => {
     expect(isPlanetProject(project)).toBe(false);
   });
 
-  it.each([
-    { sourceId: -1 },
-    { stateId: -1 },
-    { id: "village:0" },
-    { parentId: false },
-    { parentId: 0 }
-  ])("rejects malformed campaign units %j", fields => {
-    const project = createCampaignProject();
-    Object.assign(project.campaign.units[0], fields);
-    expect(isPlanetProject(project)).toBe(false);
-  });
+  it.each([{ sourceId: -1 }, { stateId: -1 }, { id: "village:0" }, { parentId: false }, { parentId: 0 }])(
+    "rejects malformed campaign units %j",
+    fields => {
+      const project = createCampaignProject();
+      Object.assign(project.campaign.units[0], fields);
+      expect(isPlanetProject(project)).toBe(false);
+    }
+  );
 
   it.each(["", "country:0", "village:1:2", "missing"])("rejects invalid NPC village reference %j", villageId => {
     const project = createCampaignProject();

@@ -1,6 +1,6 @@
 import { quadtree, sum } from "d3";
-import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
 import { getGenerationLanguage } from "@/services/generation-language";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
 import { findAllInQuadtree, gauss, minmax, nth, ra, rand, rn, si } from "../utils";
 import type { State } from "./states-generator";
 

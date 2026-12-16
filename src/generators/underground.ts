@@ -1,13 +1,13 @@
 import Alea from "alea";
-import { getGenerationLanguage } from "@/services/generation-language";
-import { spaceCityName, synchronizeSpaceContent } from "./space-content";
-import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
 import { UNDERGROUND_DEPTHS, undergroundLevel } from "@/data/underground";
+import { getGenerationLanguage } from "@/services/generation-language";
 import type { HollowEntranceStyle, HollowIllumination, UndergroundMode, UndergroundSurface } from "@/types/underground";
 import { UNDERGROUND_LEVELS, type UndergroundCell, type UndergroundLayer } from "@/types/underground";
 import type { SpaceSite, SpaceSiteKind, WorldSpacesData } from "@/types/world-spaces";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
 import { generateHollowWorld } from "./hollow-world";
 import { inverseSurface, undergroundRoute } from "./inverse-surface";
+import { spaceCityName, synchronizeSpaceContent } from "./space-content";
 import { prepareUndergroundWorld } from "./underground-world-data";
 
 interface Point {

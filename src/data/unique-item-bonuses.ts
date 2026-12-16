@@ -1,5 +1,5 @@
-import type { UniqueItemBonus, UniqueItemSkill } from "@/types/world-item";
 import type { MagicItemRarity } from "@/types/magic-item-reference";
+import type { UniqueItemBonus, UniqueItemSkill } from "@/types/world-item";
 import { UNIQUE_EFFECT_AXES, UNIQUE_EFFECT_BY_ID } from "./unique-item-effects";
 
 export const UNIQUE_ITEM_BUDGETS: Record<MagicItemRarity, { check: number; dice: number; hp: number }> = {

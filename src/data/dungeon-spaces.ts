@@ -1,7 +1,7 @@
 import type { Marker } from "@/generators/markers-generator";
+import { getUiLanguage } from "@/services/ui-language";
 import type { WorldSpacesData } from "@/types/world-spaces";
 import { undergroundLabel } from "./underground";
-import { getUiLanguage } from "@/services/ui-language";
 
 export const markerSpace = (marker: Pick<Marker, "space">) => marker.space || "surface";
 export function dungeonInSpace(marker: Pick<Marker, "space" | "levelId">, data: WorldSpacesData): boolean {

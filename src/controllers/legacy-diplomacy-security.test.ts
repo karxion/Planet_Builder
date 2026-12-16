@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { encodeCsvRows } from "@/services/io/csv";
 
 const code = readFileSync(resolve(process.cwd(), "public/modules/ui/diplomacy-editor.js"), "utf8");
-const payload = `\"'><img src=x onerror=alert(1)>`;
+const payload = `"'><img src=x onerror=alert(1)>`;
 function fixture() {
   document.body.innerHTML = `<div id="diplomacyEditor"></div><div id="diplomacyBodySection"></div><div id="alertMessage"></div><div id="diplomacyMatrix"></div><div id="diplomacyMatrixBody"></div>
     ${["diplomacyEditorRefresh", "diplomacyEditStyle", "diplomacyRegenerate", "diplomacyReset", "diplomacyShowMatrix", "diplomacyHistory", "diplomacyExport"].map(id => `<button id="${id}"></button>`).join("")}`;

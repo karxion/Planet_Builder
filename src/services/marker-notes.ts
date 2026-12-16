@@ -17,12 +17,13 @@ export function localizedMapNote(note: MapNote, language: UiLanguage = getUiLang
   let generated = legend !== note.legend;
   if (isMarker) {
     const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
-    let node: Node | null;
-    while ((node = walker.nextNode())) {
+    let node = walker.nextNode();
+    while (node) {
       const source = node.textContent || "";
       if (translateMarkerText(source, "ko") !== source || source.includes("이 지역에서 인물을 만났습니다."))
         generated = true;
       node.textContent = translateMarkerText(source, language);
+      node = walker.nextNode();
     }
   }
   return {

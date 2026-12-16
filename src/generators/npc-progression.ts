@@ -1,5 +1,4 @@
 import Alea from "alea";
-import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
 import {
   CLASS_PROFILES,
   COMMONER_CR_PROFILES,
@@ -19,6 +18,7 @@ import type {
   NpcTier,
   WorldNpc
 } from "@/types/campaign-world";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
 import type { AdministrativeSnapshot } from "./campaign-generator";
 
 export interface NpcGenerationContext {

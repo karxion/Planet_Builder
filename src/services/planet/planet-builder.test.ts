@@ -400,7 +400,9 @@ describe("Planet persistence integration", () => {
   it("repairs an old FPB name once using its saved map seed and preserves its map payload", async () => {
     const project = await projectFixture();
     project.planet = { ...BASE_PLANET_SETTINGS };
-    mocks.loadMap.mockImplementation(async () => { mapName.value = BASE_PLANET_SETTINGS.name; });
+    mocks.loadMap.mockImplementation(async () => {
+      mapName.value = BASE_PLANET_SETTINGS.name;
+    });
     await builder.loadProject(project);
     const repaired = await builder.buildProject();
     const { generateRealmName } = await import("@/generators/realm-name");
@@ -415,7 +417,9 @@ describe("Planet persistence integration", () => {
   it("adopts a real saved map name when only the FPB planet metadata is a placeholder", async () => {
     const project = await projectFixture();
     project.planet.name = BASE_PLANET_SETTINGS.name;
-    mocks.loadMap.mockImplementation(async () => { mapName.value = "직접 이름 붙인 렐름"; });
+    mocks.loadMap.mockImplementation(async () => {
+      mapName.value = "직접 이름 붙인 렐름";
+    });
     await builder.loadProject(project);
     expect((await builder.buildProject()).planet).toMatchObject({ name: "직접 이름 붙인 렐름", nameGenerated: false });
   });
@@ -433,7 +437,9 @@ describe("Planet persistence integration", () => {
   it("rewrites the recovery blob after repairing its name while preserving unrelated drafts", async () => {
     const project = await projectFixture();
     project.planet.name = BASE_PLANET_SETTINGS.name;
-    mocks.loadMap.mockImplementation(async () => { mapName.value = BASE_PLANET_SETTINGS.name; });
+    mocks.loadMap.mockImplementation(async () => {
+      mapName.value = BASE_PLANET_SETTINGS.name;
+    });
     await builder.loadProject(project);
     const radius = document.getElementById("fpb-radius") as HTMLInputElement;
     radius.value = "8000";

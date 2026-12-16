@@ -43,10 +43,16 @@ describe("settlement SVG", () => {
 });
 
 it("exports exact custom battle cells and pixel dimensions without stretching buildings", () => {
- const map=generateSettlementMap(input);
- const doc=new DOMParser().parseFromString(renderSettlementMap(map,true,true,"market",{columns:96,rows:54,cellPixels:48}),"image/svg+xml");
- expect(doc.documentElement.getAttribute("width")).toBe("4608");expect(doc.documentElement.getAttribute("height")).toBe("2592");
- expect(doc.documentElement.getAttribute("viewBox")?.endsWith("960 540")).toBe(true);
- expect(doc.querySelector('pattern#city-grid')?.getAttribute("width")).toBe("10");
- expect(doc.querySelector('[data-scene-asset="house"], [data-scene-asset="keep"], [data-scene-asset="barn"]')).not.toBeNull();
+  const map = generateSettlementMap(input);
+  const doc = new DOMParser().parseFromString(
+    renderSettlementMap(map, true, true, "market", { columns: 96, rows: 54, cellPixels: 48 }),
+    "image/svg+xml"
+  );
+  expect(doc.documentElement.getAttribute("width")).toBe("4608");
+  expect(doc.documentElement.getAttribute("height")).toBe("2592");
+  expect(doc.documentElement.getAttribute("viewBox")?.endsWith("960 540")).toBe(true);
+  expect(doc.querySelector("pattern#city-grid")?.getAttribute("width")).toBe("10");
+  expect(
+    doc.querySelector('[data-scene-asset="house"], [data-scene-asset="keep"], [data-scene-asset="barn"]')
+  ).not.toBeNull();
 });

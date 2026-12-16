@@ -5,13 +5,13 @@ import {
   isAdventureSite
 } from "@/data/adventure-sites";
 import { getDungeonUrl } from "@/data/dungeon-locations";
+import { markerSpace } from "@/data/dungeon-spaces";
 import type { AdventureSettings, AdventureSnapshot } from "@/types/adventure-site";
 import type { PackedGraph } from "@/types/PackedGraph";
-import { generateAdventureSites } from "./adventure-sites";
-import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
 import type { WorldSpacesData } from "@/types/world-spaces";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
+import { generateAdventureSites } from "./adventure-sites";
 import { spaceAdventureSnapshot } from "./space-adventure-sites";
-import { markerSpace } from "@/data/dungeon-spaces";
 
 interface SiteNote {
   id: string;

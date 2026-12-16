@@ -1,10 +1,10 @@
 import { curveCatmullRom, line } from "d3";
 import Delaunator from "delaunator";
 import { getGenerationLanguage } from "@/services/generation-language";
-import { generateJapaneseName } from "./japanese-names";
 import { distanceSquared, findClosestCell, findPath, getAdjective, isLand, ra, rn, round, rw } from "../utils";
 import { meander } from "../utils/pathUtils";
 import type { Burg } from "./burgs-generator";
+import { generateJapaneseName } from "./japanese-names";
 import type { River } from "./river-generator";
 import type { Point } from "./voronoi";
 

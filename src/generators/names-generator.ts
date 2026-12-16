@@ -1,7 +1,7 @@
+import { getGenerationLanguage } from "@/services/generation-language";
 import { capitalize, isVowel, last, P, ra, rand } from "../utils";
 import { generateJapaneseName } from "./japanese-names";
 import { generateKoreanName } from "./korean-world-names";
-import { getGenerationLanguage } from "@/services/generation-language";
 
 declare global {
   var Names: NamesGenerator;

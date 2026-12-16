@@ -1,5 +1,4 @@
 import Alea from "alea";
-import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
 import {
   ALL_REFERENCE_OPTIONS,
   CATEGORY_WEIGHTS,
@@ -12,6 +11,7 @@ import {
 import type { CountryArchetype } from "@/types/campaign-world";
 import type { ItemReferenceEdition, MagicItemCategory, TreasureDesign } from "@/types/magic-item-reference";
 import type { ItemRarity, RealmTreasure } from "@/types/realm-heritage";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
 
 export function eligibleItemReferences(rarity: ItemRarity, edition: ItemReferenceEdition): ReferenceOption[] {
   return ALL_REFERENCE_OPTIONS.filter(

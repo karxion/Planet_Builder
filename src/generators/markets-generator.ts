@@ -1,6 +1,6 @@
 import Alea from "alea";
-import { generatedText as gt } from "@/utils/generation-text";
 import { quadtree } from "d3-quadtree";
+import { generatedText as gt } from "@/utils/generation-text";
 import { minmax } from "../utils";
 import { getColors, getRandomColor } from "../utils/colorUtils";
 import type { Burg } from "./burgs-generator";

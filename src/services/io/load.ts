@@ -115,8 +115,11 @@ function showUploadErrorMessage(error: string, maplink: string, random?: boolean
     // Invalid URLs remain plain text rather than becoming an HTML attribute.
   }
   alertMessage.replaceChildren(
-    document.createTextNode("Cannot load map from the "), source,
-    document.createTextNode(`. ${random ? "A new random map is generated. " : ""}Please ensure the linked file is reachable and CORS is allowed on server side`)
+    document.createTextNode("Cannot load map from the "),
+    source,
+    document.createTextNode(
+      `. ${random ? "A new random map is generated. " : ""}Please ensure the linked file is reachable and CORS is allowed on server side`
+    )
   );
   $("#alert").dialog({
     title: "Loading error",
@@ -148,7 +151,10 @@ async function loadMap(file: Blob): Promise<void> {
 }
 
 function uploadMap(file: Blob, callback?: () => void): void {
-  if (file.size > MAX_IMPORT_BYTES) return tip("Map file size limit exceeded (128 MiB)", true, "error", 4000);
+  if (file.size > MAX_IMPORT_BYTES) {
+    tip("Map file size limit exceeded (128 MiB)", true, "error", 4000);
+    return;
+  }
   uploadTimeStart = performance.now();
 
   const fileReader = new FileReader();

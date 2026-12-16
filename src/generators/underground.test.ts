@@ -106,26 +106,21 @@ describe("underground map generation", () => {
     expect(decoded.worldSpaces).toEqual(project.worldSpaces);
     expect(decoded.mapPayload).toBe(project.mapPayload);
   });
-  it.each([
-    null,
-    "sparse",
-    "overlarge",
-    "duplicate",
-    "bad-code",
-    "fractional",
-    "unknown-level"
-  ])("rejects corrupt terrain %s", variant => {
-    const data = generate();
-    const map = data.underground!;
-    if (variant === null) Object.assign(data, { underground: null });
-    if (variant === "sparse") map.levels[0].cells = new Array(map.columns * map.rows);
-    if (variant === "overlarge") map.columns = 100000;
-    if (variant === "duplicate") map.levels[0].id = map.levels[1].id;
-    if (variant === "bad-code") Object.assign(map.levels[0].cells, { 0: 99 });
-    if (variant === "fractional") map.rows = 80.5;
-    if (variant === "unknown-level") Object.assign(map, { activeLevel: "unknown" });
-    expect(isWorldSpaces(data)).toBe(false);
-  });
+  it.each([null, "sparse", "overlarge", "duplicate", "bad-code", "fractional", "unknown-level"])(
+    "rejects corrupt terrain %s",
+    variant => {
+      const data = generate();
+      const map = data.underground!;
+      if (variant === null) Object.assign(data, { underground: null });
+      if (variant === "sparse") map.levels[0].cells = new Array(map.columns * map.rows);
+      if (variant === "overlarge") map.columns = 100000;
+      if (variant === "duplicate") map.levels[0].id = map.levels[1].id;
+      if (variant === "bad-code") Object.assign(map.levels[0].cells, { 0: 99 });
+      if (variant === "fractional") map.rows = 80.5;
+      if (variant === "unknown-level") Object.assign(map, { activeLevel: "unknown" });
+      expect(isWorldSpaces(data)).toBe(false);
+    }
+  );
   it("paints only the active level and supports map edges without invalidating the grid", () => {
     const map = generate().underground!;
     const before = structuredClone(map);

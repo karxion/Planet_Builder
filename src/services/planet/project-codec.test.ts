@@ -123,12 +123,12 @@ describe("ProjectCodec", () => {
     );
   });
 
-  it.each([
-    new Uint8Array([0x1f, 0x8b]),
-    new Uint8Array([0x1f, 0x8b, 0, 0, 0, 0])
-  ])("normalizes corrupt and truncated gzip errors", async bytes => {
-    await expect(decodePlanetProject(new Blob([bytes]))).rejects.toBeInstanceOf(InvalidPlanetProjectError);
-  });
+  it.each([new Uint8Array([0x1f, 0x8b]), new Uint8Array([0x1f, 0x8b, 0, 0, 0, 0])])(
+    "normalizes corrupt and truncated gzip errors",
+    async bytes => {
+      await expect(decodePlanetProject(new Blob([bytes]))).rejects.toBeInstanceOf(InvalidPlanetProjectError);
+    }
+  );
 
   it("rejects a truncated gzip trailer", async () => {
     const bytes = new Uint8Array(await (await gzipProject()).arrayBuffer());

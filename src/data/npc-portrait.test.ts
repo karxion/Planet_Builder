@@ -40,7 +40,7 @@ describe("NPC portraits", () => {
       "javascript:alert(1)",
       null,
       "data:image/jpeg;base64,abcd",
-      "data:image/jpeg;base64,/9j/" + "A".repeat(MAX_NPC_PORTRAIT_LENGTH)
+      `data:image/jpeg;base64,/9j/${"A".repeat(MAX_NPC_PORTRAIT_LENGTH)}`
     ])
       expect(isNpcPortrait(value)).toBe(false);
   });

@@ -1,6 +1,6 @@
-import { SPACE_LAYER_IDS, spaceLayers, type SpaceLayerId, type SpaceLayerPreferences } from "@/data/space-layers";
-import { WorldSpaces } from "@/services/world-spaces/state";
+import { SPACE_LAYER_IDS, type SpaceLayerId, type SpaceLayerPreferences, spaceLayers } from "@/data/space-layers";
 import { getUiLanguage } from "@/services/ui-language";
+import { WorldSpaces } from "@/services/world-spaces/state";
 
 declare global {
   interface Window {
@@ -24,7 +24,8 @@ export function initSpaceLayerControls(changed: () => void): () => void {
     WorldSpaces.update(data => {
       if (data.activeSpace === "surface") return;
       data.layers ||= {};
-      const prefs = (data.layers[data.activeSpace] ||= {});
+      const prefs = data.layers[data.activeSpace] ?? {};
+      data.layers[data.activeSpace] = prefs;
       action(prefs);
     });
     changed();
@@ -40,7 +41,9 @@ export function initSpaceLayerControls(changed: () => void): () => void {
         for (const attr of [...node.attributes]) node.removeAttribute(attr.name);
         for (const [name, value] of attributes) node.setAttribute(name, value);
       }
-      saved.order.forEach(node => list.append(node));
+      saved.order.forEach(node => {
+        list.append(node);
+      });
       select.value = saved.preset;
       saved = undefined;
       document.getElementById("fpb-space-layer-hint")?.remove();
@@ -113,7 +116,8 @@ export function initSpaceLayerControls(changed: () => void): () => void {
       const id = item.id,
         on = spaceLayers(WorldSpaces.snapshot())[id];
       update(prefs => {
-        if (prefs) (prefs.visible ||= {})[id] = !on;
+        prefs.visible ||= {};
+        prefs.visible[id] = !on;
       });
     }
   };
@@ -157,7 +161,8 @@ export function initSpaceLayerControls(changed: () => void): () => void {
       const id = item.id,
         on = spaceLayers(WorldSpaces.snapshot())[id];
       update(prefs => {
-        (prefs.visible ||= {})[id] = !on;
+        prefs.visible ||= {};
+        prefs.visible[id] = !on;
       });
     }
     return true;

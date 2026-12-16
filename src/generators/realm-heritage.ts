@@ -1,5 +1,4 @@
 import Alea from "alea";
-import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
 import { TREASURE_FORMS } from "@/data/magic-item-references";
 import {
   ALIGNMENT_TENETS,
@@ -13,6 +12,7 @@ import {
 import type { CampaignWorld, CountryArchetype } from "@/types/campaign-world";
 import type { ItemReferenceEdition } from "@/types/magic-item-reference";
 import type { DeityRank, DndAlignment, RealmHeritage, RealmReligion, RealmTreasure } from "@/types/realm-heritage";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
 import type { AdministrativeSnapshot } from "./campaign-generator";
 import { applyItemReference, chooseItemReference } from "./magic-item-generator";
 import { inferCountryArchetype, isNpcCity } from "./npc-progression";

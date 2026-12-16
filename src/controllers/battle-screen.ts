@@ -1,5 +1,5 @@
 import { mean, select, sum } from "d3";
-import { generatedText as gt, generatedTemplate as gf } from "@/utils/generation-text";
+import { generatedTemplate as gf, generatedText as gt } from "@/utils/generation-text";
 import type { Marker } from "../generators/markers-generator";
 import type { Regiment } from "../generators/military-generator";
 import { capitalize, ensureEl, getAdjective, last, list, minmax, P, Pint, rand, rn, wiki } from "../utils";

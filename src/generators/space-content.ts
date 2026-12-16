@@ -1,11 +1,11 @@
 import Alea from "alea";
-import { generatedText as gt } from "@/utils/generation-text";
-import { generateJapanesePersonName } from "./japanese-names";
 import { SPACE_CONTENT } from "@/data/space-content";
 import { getGenerationLanguage } from "@/services/generation-language";
 import type { SpaceItem, SpaceNpc, SpaceSite, WorldSpacesData } from "@/types/world-spaces";
-import { generateRealmName } from "./realm-name";
+import { generatedText as gt } from "@/utils/generation-text";
+import { generateJapanesePersonName } from "./japanese-names";
 import { generateNpcProgression } from "./npc-progression";
+import { generateRealmName } from "./realm-name";
 
 export function spaceCityName(seed: string, space: "underwater" | "underground"): string {
   const rng = Alea(`space-city:${space}:${seed}`),

@@ -2,11 +2,11 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { generateUnderwater } from "@/generators/underwater";
 import { generateUnderground } from "@/generators/underground";
+import { generateUnderwater } from "@/generators/underwater";
+import { EditorDrafts } from "@/services/editor-drafts";
 import { emptyWorldSpaces } from "@/services/world-spaces/model";
 import { WorldSpaces } from "@/services/world-spaces/state";
-import { EditorDrafts } from "@/services/editor-drafts";
 import { initWorldSpaces, refreshWorldSpaces, renderSpacePanel } from "./world-spaces";
 
 let windowEvents: ReturnType<typeof vi.spyOn>, documentEvents: ReturnType<typeof vi.spyOn>;
@@ -68,44 +68,46 @@ describe("World space map interaction", () => {
     refreshWorldSpaces();
     expect(document.querySelector("[data-seabed-relief-cell]")).toBeNull();
   });
-  it.each([
-    "underwater",
-    "underground"
-  ] as const)("opens %s scenery with click and keyboard without mutating the world", space => {
-    const data = generateUnderground(generateUnderwater(emptyWorldSpaces(), "select", surface), {
-      seed: "select",
-      chambers: 12
-    });
-    data.activeSpace = space;
-    WorldSpaces.restore(data);
-    initWorldSpaces(vi.fn());
-    const before = WorldSpaces.snapshot();
-    const object = document.querySelector<SVGElement>("[data-scenery-cell]")!;
-    const hit = object.querySelector("circle")!;
-    expect(object.closest('[pointer-events="none"]')).toBeNull();
-    const background = document.querySelector("#viewbox")!;
-    const clicked = vi.fn();
-    background.addEventListener("click", clicked);
-    hit.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-    const panel = document.querySelector<HTMLElement>("#fpb-space-panel")!;
-    expect(panel.hidden).toBe(false);
-    expect(panel.querySelector("[data-content]")!.innerHTML).toContain(`<h4>${object.getAttribute("aria-label")}</h4>`);
-    expect(clicked).not.toHaveBeenCalled();
-    panel.querySelector<HTMLButtonElement>("[data-close]")!.click();
-    object.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
-    expect(panel.hidden).toBe(false);
-    expect(WorldSpaces.snapshot()).toEqual(before);
-    const roots = [...document.querySelector("#fpb-world-spaces")!.children];
-    const scenery = roots.findIndex(el => el.hasAttribute("data-subsurface-scenery"));
-    const territory = roots.findIndex(el => el.tagName.toLowerCase() === "ellipse");
-    expect(scenery).toBeGreaterThan(territory);
-    WorldSpaces.update(d => {
-      d.activeSpace = space === "underwater" ? "underground" : "underwater";
-    });
-    renderSpacePanel();
-    expect(panel.querySelector('[data-tab="sites"]')!.getAttribute("aria-pressed")).toBe("true");
-    expect(panel.querySelector('[data-tab="object"]')).toBeNull();
-  });
+  it.each(["underwater", "underground"] as const)(
+    "opens %s scenery with click and keyboard without mutating the world",
+    space => {
+      const data = generateUnderground(generateUnderwater(emptyWorldSpaces(), "select", surface), {
+        seed: "select",
+        chambers: 12
+      });
+      data.activeSpace = space;
+      WorldSpaces.restore(data);
+      initWorldSpaces(vi.fn());
+      const before = WorldSpaces.snapshot();
+      const object = document.querySelector<SVGElement>("[data-scenery-cell]")!;
+      const hit = object.querySelector("circle")!;
+      expect(object.closest('[pointer-events="none"]')).toBeNull();
+      const background = document.querySelector("#viewbox")!;
+      const clicked = vi.fn();
+      background.addEventListener("click", clicked);
+      hit.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      const panel = document.querySelector<HTMLElement>("#fpb-space-panel")!;
+      expect(panel.hidden).toBe(false);
+      expect(panel.querySelector("[data-content]")!.innerHTML).toContain(
+        `<h4>${object.getAttribute("aria-label")}</h4>`
+      );
+      expect(clicked).not.toHaveBeenCalled();
+      panel.querySelector<HTMLButtonElement>("[data-close]")!.click();
+      object.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+      expect(panel.hidden).toBe(false);
+      expect(WorldSpaces.snapshot()).toEqual(before);
+      const roots = [...document.querySelector("#fpb-world-spaces")!.children];
+      const scenery = roots.findIndex(el => el.hasAttribute("data-subsurface-scenery"));
+      const territory = roots.findIndex(el => el.tagName.toLowerCase() === "ellipse");
+      expect(scenery).toBeGreaterThan(territory);
+      WorldSpaces.update(d => {
+        d.activeSpace = space === "underwater" ? "underground" : "underwater";
+      });
+      renderSpacePanel();
+      expect(panel.querySelector('[data-tab="sites"]')!.getAttribute("aria-pressed")).toBe("true");
+      expect(panel.querySelector('[data-tab="object"]')).toBeNull();
+    }
+  );
 
   it("keeps city selection working, escapes tooltip names, and returns to the surface path", () => {
     const data = generateUnderground(emptyWorldSpaces(), { seed: "cities", chambers: 12 });

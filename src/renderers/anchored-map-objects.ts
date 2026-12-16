@@ -1,4 +1,4 @@
-import { anchoredMapObjects, type AnchoredObjectGroup } from "@/utils/anchoredMapObjects";
+import { type AnchoredObjectGroup, anchoredMapObjects } from "@/utils/anchoredMapObjects";
 import { escapeAttribute } from "./rpg-asset-renderer";
 
 const NS = "http://www.w3.org/2000/svg";

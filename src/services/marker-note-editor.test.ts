@@ -103,20 +103,26 @@ describe("localized note editing", () => {
     setUiLanguage("en");
     expect(notes[0].legend).toBe("<p>사용자가 해독한 비문입니다.</p>");
   });
-  it.each(["not JSON", "{}", "null", "[]", '[{"id":"marker2","name":"missing legend"}]',
-    '[{"id":"x","name":"one","legend":""},{"id":"x","name":"two","legend":""}]'])(
-    "preserves all existing notes when importing invalid data: %s", value => {
-      const fixture = editorFixture();
-      fixture.upload(value);
-      expect(fixture.getNotes()).toEqual(fixture.notes);
-      expect(fixture.tip).toHaveBeenCalled();
-    }
-  );
+  it.each([
+    "not JSON",
+    "{}",
+    "null",
+    "[]",
+    '[{"id":"marker2","name":"missing legend"}]',
+    '[{"id":"x","name":"one","legend":""},{"id":"x","name":"two","legend":""}]'
+  ])("preserves all existing notes when importing invalid data: %s", value => {
+    const fixture = editorFixture();
+    fixture.upload(value);
+    expect(fixture.getNotes()).toEqual(fixture.notes);
+    expect(fixture.tip).toHaveBeenCalled();
+  });
   it("sanitizes a complete import before replacing notes and notifies autosave", () => {
     const fixture = editorFixture();
     const changed = vi.fn();
     window.addEventListener("project:changed", changed);
-    fixture.upload(JSON.stringify([{ id: "marker2", name: "새 기록", legend: '<p onclick="bad()">본문</p><script>bad()</script>' }]));
+    fixture.upload(
+      JSON.stringify([{ id: "marker2", name: "새 기록", legend: '<p onclick="bad()">본문</p><script>bad()</script>' }])
+    );
     expect(fixture.getNotes()).toEqual([{ id: "marker2", name: "새 기록", legend: "<p>본문</p>" }]);
     expect(changed).toHaveBeenCalledOnce();
     window.removeEventListener("project:changed", changed);

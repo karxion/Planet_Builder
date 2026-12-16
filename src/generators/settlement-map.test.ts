@@ -18,27 +18,24 @@ describe("settlement map generation", () => {
       generateSettlementMap(settlementFixture).buildings
     );
   });
-  it.each([
-    "a",
-    "b",
-    "c",
-    "17",
-    "해안 도시"
-  ])("creates finite, bounded lots with doors and a clear market: %s", seed => {
-    const map = generateSettlementMap({ ...settlementFixture, seed });
-    expect(map.buildings.length).toBeGreaterThan(70);
-    for (const b of map.buildings) {
-      expect(Math.hypot(b.center[0] - 620, b.center[1] - 410)).toBeGreaterThanOrEqual(78);
-      expect(b.polygon.length).toBeGreaterThanOrEqual(3);
-      for (const [x, y] of [...b.polygon, b.door]) {
-        expect(Number.isFinite(x) && Number.isFinite(y)).toBe(true);
-        expect(x).toBeGreaterThanOrEqual(0);
-        expect(x).toBeLessThanOrEqual(map.width);
-        expect(y).toBeGreaterThanOrEqual(0);
-        expect(y).toBeLessThanOrEqual(map.height);
+  it.each(["a", "b", "c", "17", "해안 도시"])(
+    "creates finite, bounded lots with doors and a clear market: %s",
+    seed => {
+      const map = generateSettlementMap({ ...settlementFixture, seed });
+      expect(map.buildings.length).toBeGreaterThan(70);
+      for (const b of map.buildings) {
+        expect(Math.hypot(b.center[0] - 620, b.center[1] - 410)).toBeGreaterThanOrEqual(78);
+        expect(b.polygon.length).toBeGreaterThanOrEqual(3);
+        for (const [x, y] of [...b.polygon, b.door]) {
+          expect(Number.isFinite(x) && Number.isFinite(y)).toBe(true);
+          expect(x).toBeGreaterThanOrEqual(0);
+          expect(x).toBeLessThanOrEqual(map.width);
+          expect(y).toBeGreaterThanOrEqual(0);
+          expect(y).toBeLessThanOrEqual(map.height);
+        }
       }
     }
-  });
+  );
   it("does not mutate settings and provides reproducible fictional history", () => {
     const input = { ...settlementFixture };
     generateSettlementMap(input);

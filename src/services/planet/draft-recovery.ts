@@ -1,7 +1,7 @@
+import { MAGIC_ITEM_CATEGORIES } from "@/data/magic-item-references";
 import { COMMONER_CR_PROFILES, NPC_CLASSES, NPC_RANKS, NPC_SCOPES } from "@/data/npc-progression";
 import { NPC_STAT_BLOCKS } from "@/data/npc-stat-blocks";
 import { ALIGNMENTS, DEITY_RANKS, ITEM_RARITIES } from "@/data/realm-heritage";
-import { MAGIC_ITEM_CATEGORIES } from "@/data/magic-item-references";
 import type { DraftRecovery, EditorDraftSnapshot, EditorDraftValues } from "@/types/editor-draft";
 import type { PlanetProject } from "@/types/planet-project";
 
@@ -10,7 +10,8 @@ const MAX_BYTES = 4 * 1024 * 1024;
 const npcFields = "name role templateId appearance personality goal secret notes classId level rank scope commonerCr";
 const treasureFields = "name rarity symbolism rpEffect power history notes referenceEdition referenceId";
 const religionFields = "name symbol alignment deityName deityRank doctrine headquartersId notes";
-const itemFields = "name category rarity unique ownerKind ownerId ownerLabel reward appearance power history notes reference";
+const itemFields =
+  "name category rarity unique ownerKind ownerId ownerLabel reward appearance power history notes reference";
 const settingsFields =
   "name radiusKm rotationHours axialTiltDeg heightmapPreset seaLevel equatorC northPoleC southPoleC precipitation seed";
 const record = (value: unknown): value is Record<string, unknown> =>
@@ -43,7 +44,12 @@ function validChoices(values: EditorDraftValues, key: string): boolean {
   if (!Object.hasOwn(values, "name") && !key.startsWith("history:")) return false;
   if (key.startsWith("npc:") && !Object.hasOwn(values, "templateId")) return false;
   if (key.startsWith("item:")) {
-    if ("name category rarity unique ownerKind appearance power history notes reference reward".split(" ").some(name => !Object.hasOwn(values, name))) return false;
+    if (
+      "name category rarity unique ownerKind appearance power history notes reference reward"
+        .split(" ")
+        .some(name => !Object.hasOwn(values, name))
+    )
+      return false;
     if (["npc", "unit"].includes(values.ownerKind) && !Object.hasOwn(values, "ownerId")) return false;
     if (values.ownerKind === "custom" && !Object.hasOwn(values, "ownerLabel")) return false;
   }

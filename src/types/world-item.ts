@@ -1,14 +1,7 @@
 import type { MagicItemCategory, MagicItemRarity } from "./magic-item-reference";
 
 export type UniqueItemSkill =
-  | "athletics"
-  | "stealth"
-  | "perception"
-  | "arcana"
-  | "insight"
-  | "persuasion"
-  | "survival"
-  | "medicine";
+  "athletics" | "stealth" | "perception" | "arcana" | "insight" | "persuasion" | "survival" | "medicine";
 
 export interface LegacyUniqueItemBonus {
   version: 1;
@@ -20,15 +13,7 @@ export interface LegacyUniqueItemBonus {
 
 export type UniqueEffectAxis = "category" | "nation" | "rarity" | "history" | "geography";
 export type ItemGeography =
-  | "unknown"
-  | "coast"
-  | "forest"
-  | "mountain"
-  | "desert"
-  | "tundra"
-  | "swamp"
-  | "plains"
-  | "underground";
+  "unknown" | "coast" | "forest" | "mountain" | "desert" | "tundra" | "swamp" | "plains" | "underground";
 export interface UniqueItemOrigin {
   archetype: import("./campaign-world").CountryArchetype;
   geography: ItemGeography;
@@ -40,9 +25,7 @@ export interface ContextualUniqueItemBonus {
 export type UniqueItemBonus = LegacyUniqueItemBonus | ContextualUniqueItemBonus;
 
 export type ItemOwner =
-  | { kind: "none" }
-  | { kind: "npc" | "unit"; id: string; label: string }
-  | { kind: "custom"; label: string };
+  { kind: "none" } | { kind: "npc" | "unit"; id: string; label: string } | { kind: "custom"; label: string };
 
 export interface ItemDungeonLink {
   markerId: number;

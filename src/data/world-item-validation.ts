@@ -1,8 +1,8 @@
 import { isNpcPortrait } from "@/data/npc-portrait";
-import { UNIQUE_ITEM_SKILLS, UNIQUE_ITEM_BUDGETS } from "@/data/unique-item-bonuses";
-import { isUniqueItemOrigin, UNIQUE_EFFECT_BY_ID, UNIQUE_EFFECT_COUNTS } from "./unique-item-effects";
+import { UNIQUE_ITEM_BUDGETS, UNIQUE_ITEM_SKILLS } from "@/data/unique-item-bonuses";
 import type { MagicItemRarity } from "@/types/magic-item-reference";
 import type { ItemLibrary, ItemOwner, WorldMagicItem } from "@/types/world-item";
+import { isUniqueItemOrigin, UNIQUE_EFFECT_BY_ID, UNIQUE_EFFECT_COUNTS } from "./unique-item-effects";
 
 const text = (value: unknown, max = 4000): value is string => typeof value === "string" && value.length <= max;
 const record = (value: unknown): value is Record<string, unknown> =>

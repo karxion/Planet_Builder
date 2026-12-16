@@ -178,16 +178,12 @@ describe("NPC tiers and country archetypes", () => {
     expect(npcTier(level)).toBe(tier);
   });
 
-  it.each([
-    0,
-    -1,
-    1.5,
-    Number.NaN,
-    Number.POSITIVE_INFINITY,
-    Number.MAX_SAFE_INTEGER + 1
-  ])("rejects invalid tier input %s", level => {
-    expect(() => npcTier(level)).toThrow(RangeError);
-  });
+  it.each([0, -1, 1.5, Number.NaN, Number.POSITIVE_INFINITY, Number.MAX_SAFE_INTEGER + 1])(
+    "rejects invalid tier input %s",
+    level => {
+      expect(() => npcTier(level)).toThrow(RangeError);
+    }
+  );
 
   it("keeps rural NPCs within tier one and commoners untrained even in a city", () => {
     const world = createCampaign(input, "world");
@@ -300,20 +296,20 @@ describe("NPC tiers and country archetypes", () => {
     ["theocratic", ["cleric", "paladin"]],
     ["nature", ["druid", "ranger"]],
     ["mercantile", ["bard", "rogue"]]
-  ] as [
-    CountryArchetype,
-    NpcClassId[]
-  ][])("weights %s specialists without making every NPC identical", (archetype, favored) => {
-    const samples = Array.from({ length: 600 }, (_, i) =>
-      generateNpcProgression("weights", `npc:1:0:${i}`, input.villages[0], 5, {
-        archetype,
-        nationalSeat: true,
-        continentalSeat: false
-      })
-    );
-    expect(samples.filter(sample => favored.includes(sample.classId)).length).toBeGreaterThan(360);
-    expect(new Set(samples.map(sample => sample.classId)).size).toBeGreaterThan(2);
-  });
+  ] as [CountryArchetype, NpcClassId[]][])(
+    "weights %s specialists without making every NPC identical",
+    (archetype, favored) => {
+      const samples = Array.from({ length: 600 }, (_, i) =>
+        generateNpcProgression("weights", `npc:1:0:${i}`, input.villages[0], 5, {
+          archetype,
+          nationalSeat: true,
+          continentalSeat: false
+        })
+      );
+      expect(samples.filter(sample => favored.includes(sample.classId)).length).toBeGreaterThan(360);
+      expect(new Set(samples.map(sample => sample.classId)).size).toBeGreaterThan(2);
+    }
+  );
 
   it.each([
     ["Holy Theocracy", "theocratic"],

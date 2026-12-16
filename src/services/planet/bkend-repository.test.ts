@@ -300,35 +300,33 @@ describe("bkend save cleanup", () => {
     expect(JSON.parse(query.searchParams.get("andFilters")!)).toEqual({ projectId: bkendCloudProject().id });
   });
 
-  it.each([
-    "upload rejection",
-    "upload network",
-    "registration rejection",
-    "registration network"
-  ])("cleans only the new file after %s and preserves the primary error", async failure => {
-    stageSave(true);
-    if (failure === "upload rejection") fetchMock.mockResolvedValueOnce(bkendResponse({}, 403));
-    else if (failure === "upload network") fetchMock.mockRejectedValueOnce(new Error("Upload disconnected"));
-    else {
-      fetchMock.mockResolvedValueOnce(bkendResponse({}, 204));
-      if (failure === "registration rejection") {
-        fetchMock.mockResolvedValueOnce(bkendResponse({ message: "Registration rejected" }, 500));
-      } else fetchMock.mockRejectedValueOnce(new Error("Registration disconnected"));
+  it.each(["upload rejection", "upload network", "registration rejection", "registration network"])(
+    "cleans only the new file after %s and preserves the primary error",
+    async failure => {
+      stageSave(true);
+      if (failure === "upload rejection") fetchMock.mockResolvedValueOnce(bkendResponse({}, 403));
+      else if (failure === "upload network") fetchMock.mockRejectedValueOnce(new Error("Upload disconnected"));
+      else {
+        fetchMock.mockResolvedValueOnce(bkendResponse({}, 204));
+        if (failure === "registration rejection") {
+          fetchMock.mockResolvedValueOnce(bkendResponse({ message: "Registration rejected" }, 500));
+        } else fetchMock.mockRejectedValueOnce(new Error("Registration disconnected"));
+      }
+      fetchMock.mockResolvedValueOnce(bkendResponse({ message: "Cleanup rejected" }, 500));
+      const message = failure.startsWith("upload")
+        ? failure.endsWith("network")
+          ? "Upload disconnected"
+          : "업로드"
+        : failure.endsWith("network")
+          ? "Registration disconnected"
+          : "Registration rejected";
+      await expect(repository.save(bkendPlanetProject(), blob, bkendCloudProject())).rejects.toThrow(message);
+      const deletes = fetchMock.mock.calls.filter(([, init]) => init?.method === "DELETE");
+      expect(deletes).toHaveLength(1);
+      expect(deletes[0][0]).toBe(`${BKEND_API}/files/${encodeURIComponent(newFileId)}`);
+      expect(fetchMock.mock.calls.filter(([url]) => String(url).includes("andFilters="))).toHaveLength(1);
     }
-    fetchMock.mockResolvedValueOnce(bkendResponse({ message: "Cleanup rejected" }, 500));
-    const message = failure.startsWith("upload")
-      ? failure.endsWith("network")
-        ? "Upload disconnected"
-        : "업로드"
-      : failure.endsWith("network")
-        ? "Registration disconnected"
-        : "Registration rejected";
-    await expect(repository.save(bkendPlanetProject(), blob, bkendCloudProject())).rejects.toThrow(message);
-    const deletes = fetchMock.mock.calls.filter(([, init]) => init?.method === "DELETE");
-    expect(deletes).toHaveLength(1);
-    expect(deletes[0][0]).toBe(`${BKEND_API}/files/${encodeURIComponent(newFileId)}`);
-    expect(fetchMock.mock.calls.filter(([url]) => String(url).includes("andFilters="))).toHaveLength(1);
-  });
+  );
 
   it.each([false, true])("cleans the staged file on a rejected metadata write (existing=%s)", async existing => {
     stageSave(existing);
@@ -345,20 +343,18 @@ describe("bkend save cleanup", () => {
     expect(last[1]?.method).toBe("DELETE");
   });
 
-  it.each([
-    "network",
-    "server error",
-    "timeout",
-    "malformed success"
-  ])("does not delete either file when the metadata outcome is ambiguous: %s", async failure => {
-    stageSave(true);
-    fetchMock.mockResolvedValueOnce(bkendResponse({}, 204)).mockResolvedValueOnce(bkendResponse({}, 204));
-    if (failure === "network") fetchMock.mockRejectedValueOnce(new Error("Metadata disconnected"));
-    else if (failure === "malformed success") fetchMock.mockResolvedValueOnce(new Response("not JSON"));
-    else fetchMock.mockResolvedValueOnce(bkendResponse({}, failure === "timeout" ? 408 : 500));
-    await expect(repository.save(bkendPlanetProject(), blob, bkendCloudProject())).rejects.toThrow();
-    expect(fetchMock.mock.calls.filter(([, init]) => init?.method === "DELETE")).toHaveLength(0);
-  });
+  it.each(["network", "server error", "timeout", "malformed success"])(
+    "does not delete either file when the metadata outcome is ambiguous: %s",
+    async failure => {
+      stageSave(true);
+      fetchMock.mockResolvedValueOnce(bkendResponse({}, 204)).mockResolvedValueOnce(bkendResponse({}, 204));
+      if (failure === "network") fetchMock.mockRejectedValueOnce(new Error("Metadata disconnected"));
+      else if (failure === "malformed success") fetchMock.mockResolvedValueOnce(new Response("not JSON"));
+      else fetchMock.mockResolvedValueOnce(bkendResponse({}, failure === "timeout" ? 408 : 500));
+      await expect(repository.save(bkendPlanetProject(), blob, bkendCloudProject())).rejects.toThrow();
+      expect(fetchMock.mock.calls.filter(([, init]) => init?.method === "DELETE")).toHaveLength(0);
+    }
+  );
 
   it("cleans a known allocation when its upload URL is malformed", async () => {
     fetchMock
@@ -426,7 +422,8 @@ describe("bkend request and path consistency", () => {
     storeSession();
     const project = bkendCloudProject();
     const renamed = bkendCloudProject({ name: "Renamed", revision: 4 });
-    fetchMock.mockResolvedValueOnce(bkendResponse({ items: [bkendRevision(project)] }))
+    fetchMock
+      .mockResolvedValueOnce(bkendResponse({ items: [bkendRevision(project)] }))
       .mockResolvedValueOnce(bkendResponse(bkendRevision(renamed)))
       .mockResolvedValueOnce(bkendResponse({ items: [bkendRevision(renamed)] }))
       .mockResolvedValueOnce(bkendResponse({ ...bkendRevision({ ...renamed, revision: 5 }), deleted: true }));
@@ -461,15 +458,13 @@ describe("bkend request and path consistency", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it.each([
-    null,
-    [],
-    "upstream failure",
-    { error: null }
-  ])("reports HTTP status for malformed error bodies: %j", async body => {
-    fetchMock.mockResolvedValueOnce(bkendResponse(body, 503));
-    await expect(repository.list()).rejects.toThrow("503");
-  });
+  it.each([null, [], "upstream failure", { error: null }])(
+    "reports HTTP status for malformed error bodies: %j",
+    async body => {
+      fetchMock.mockResolvedValueOnce(bkendResponse(body, 503));
+      await expect(repository.list()).rejects.toThrow("503");
+    }
+  );
 
   it("reports an HTTP error for a non-JSON error response", async () => {
     fetchMock.mockResolvedValueOnce(new Response("Unavailable", { status: 502 }));

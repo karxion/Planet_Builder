@@ -1,14 +1,15 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { readFileSync } from "node:fs";
+
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { DEPTH_BANDS, depthBand, SEABED_RELIEF_IDS, seabedReliefId } from "@/data/seabed-relief";
 import images from "@/data/seabed-relief-images.json";
-import { DEPTH_BANDS, SEABED_RELIEF_IDS, depthBand, seabedReliefId } from "@/data/seabed-relief";
 import { emptyWorldSpaces } from "@/services/world-spaces/model";
-import type { UnderwaterMap, SeabedTerrain } from "@/types/underwater";
-import { drawWorldSpaces } from "./world-spaces";
+import type { SeabedTerrain, UnderwaterMap } from "@/types/underwater";
 import { sampleSeabedRelief } from "./seabed-relief";
+import { drawWorldSpaces } from "./world-spaces";
 
 const labels = { surface: "Surface", underwater: "Sea", underground: "Underground" };
 const fixture = (): UnderwaterMap => {

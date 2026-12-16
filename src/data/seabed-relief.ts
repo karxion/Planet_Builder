@@ -1,7 +1,7 @@
-import images from "./seabed-relief-images.json";
-import { SEABED_DETAILS_EN, SEABED_TERRAINS } from "./underwater";
 import { getUiLanguage } from "@/services/ui-language";
 import type { UnderwaterMap } from "@/types/underwater";
+import images from "./seabed-relief-images.json";
+import { SEABED_DETAILS_EN, SEABED_TERRAINS } from "./underwater";
 
 export type SeabedReliefId = keyof typeof images;
 export const SEABED_RELIEF_IDS = Object.keys(images) as SeabedReliefId[];

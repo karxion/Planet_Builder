@@ -1,6 +1,6 @@
 import Alea from "alea";
-import { generatedText as gt } from "@/utils/generation-text";
 import { max } from "d3";
+import { generatedText as gt } from "@/utils/generation-text";
 import { ensureEl, gauss, generateSeed, getMixedColor, getPolesOfInaccessibility, P, rand } from "../utils";
 
 declare global {

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { mountNpcPortrait } from "@/controllers/npc-portrait";
 import { prepareNpcPortrait } from "@/services/npc-portrait-image";
 import type { WorldNpc } from "@/types/campaign-world";
-import { mountNpcPortrait } from "@/controllers/npc-portrait";
 
 vi.mock("@/services/npc-portrait-image", () => ({ prepareNpcPortrait: vi.fn() }));
 const portrait = "data:image/jpeg;base64,/9j/2Q==";

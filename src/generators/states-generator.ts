@@ -1,4 +1,5 @@
 import { mean, median, sum } from "d3";
+import { generatedText as gt } from "@/utils/generation-text";
 import {
   each,
   ensureEl,
@@ -16,7 +17,6 @@ import {
   trimVowels
 } from "../utils";
 import { koreanStateFullName } from "./korean-world-names";
-import { generatedText as gt } from "@/utils/generation-text";
 import type { Regiment } from "./military-generator";
 
 declare global {

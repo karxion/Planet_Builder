@@ -6,28 +6,27 @@ vi.mock("@/services", () => ({ Services: {} }));
 
 describe("Safe map loading error output", () => {
   afterEach(() => vi.unstubAllGlobals());
-  it.each([
-    '\"><img src=x onerror="bad()">',
-    "javascript:alert(1)",
-    "data:text/html,<script>bad()</script>"
-  ])("does not inject markup or active protocols from maplink: %s", async url => {
-    const message = document.createElement("div");
-    vi.stubGlobal("alertMessage", message);
-    vi.stubGlobal("ERROR", false);
-    vi.stubGlobal("$", () => ({ dialog: vi.fn() }));
-    const { Load } = await import("./load");
-    Load.showUploadErrorMessage("error", url);
-    expect(message.querySelector("img,script,[onerror]")).toBeNull();
-    const href = message.querySelector("a")!.getAttribute("href");
-    expect(href === null || /^https?:/.test(href)).toBe(true);
-  });
+  it.each(['"><img src=x onerror="bad()">', "javascript:alert(1)", "data:text/html,<script>bad()</script>"])(
+    "does not inject markup or active protocols from maplink: %s",
+    async url => {
+      const message = document.createElement("div");
+      vi.stubGlobal("alertMessage", message);
+      vi.stubGlobal("ERROR", false);
+      vi.stubGlobal("$", () => ({ dialog: vi.fn() }));
+      const { Load } = await import("./load");
+      Load.showUploadErrorMessage("error", url);
+      expect(message.querySelector("img,script,[onerror]")).toBeNull();
+      const href = message.querySelector("a")!.getAttribute("href");
+      expect(href === null || /^https?:/.test(href)).toBe(true);
+    }
+  );
   it("keeps usable HTTPS links without treating URL quotes as attributes", async () => {
     const message = document.createElement("div");
     vi.stubGlobal("alertMessage", message);
     vi.stubGlobal("ERROR", false);
     vi.stubGlobal("$", () => ({ dialog: vi.fn() }));
     const { Load } = await import("./load");
-    Load.showUploadErrorMessage("error", 'https://example.test/map?name=\"quoted\"');
+    Load.showUploadErrorMessage("error", 'https://example.test/map?name="quoted"');
     expect(message.querySelector("a")!.href).toContain("https://example.test/map");
     expect(message.querySelector("a")!.rel).toBe("noopener noreferrer");
   });

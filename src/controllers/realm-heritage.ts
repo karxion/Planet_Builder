@@ -1,25 +1,25 @@
 import { MAGIC_ITEM_SOURCES, optionKey } from "@/data/magic-item-references";
 import { ALIGNMENTS, DEITY_RANKS, ITEM_RARITIES } from "@/data/realm-heritage";
 import { isRealmHeritage } from "@/data/realm-heritage-validation";
+import {
+  UNIQUE_ITEM_CONSUMABLE,
+  UNIQUE_ITEM_EQUIPMENT,
+  UNIQUE_ITEM_LIMITS,
+  UNIQUE_ITEM_POLICY,
+  uniqueItemBonusLines
+} from "@/data/unique-item-bonuses";
 import { belongsTo } from "@/generators/campaign-generator";
 import { eligibleItemReferences, referencePowerSummary } from "@/generators/magic-item-generator";
+import { createUniqueItemBonus } from "@/generators/unique-item-bonuses";
+import { treasureWorldItem } from "@/generators/world-items";
 import { EditorDrafts } from "@/services/editor-drafts";
 import { t } from "@/services/ui-language";
 import type { CampaignWorld } from "@/types/campaign-world";
 import type { ItemReferenceEdition } from "@/types/magic-item-reference";
 import type { RealmReligion, RealmTreasure } from "@/types/realm-heritage";
+import { mapItemOrigin } from "./item-origin";
 import { appendItemReferenceFields } from "./item-reference-fields";
 import { mountWorldDetail, showWorldRecord } from "./world-workspace";
-import { treasureWorldItem } from "@/generators/world-items";
-import { createUniqueItemBonus } from "@/generators/unique-item-bonuses";
-import {
-  uniqueItemBonusLines,
-  UNIQUE_ITEM_POLICY,
-  UNIQUE_ITEM_EQUIPMENT,
-  UNIQUE_ITEM_CONSUMABLE,
-  UNIQUE_ITEM_LIMITS
-} from "@/data/unique-item-bonuses";
-import { mapItemOrigin } from "./item-origin";
 
 export type HeritageView = "treasures" | "religions";
 interface HeritagePanelContext {
